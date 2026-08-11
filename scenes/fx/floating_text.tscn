@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/floating_text.gd" id="1_text"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_chain"]
+font_size = 8
+font_color = Color(0.63, 0.97, 1, 1)
+outline_size = 3
+outline_color = Color(0.07, 0.05, 0.16, 1)
+
+[node name="FloatingText" type="Node2D"]
+z_index = 60
+script = ExtResource("1_text")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 16.0
+offset_bottom = 4.0
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_chain")

@@ -1,0 +1,37 @@
+POLÍTICA DE PRIVACIDAD DE CRYSTAL TRAILS
+
+Última actualización: 11 de agosto de 2026
+Responsable: DVGameLab
+Contacto: dvgamelab@gmail.com
+
+Crystal Trails es un juego de plataformas para todos los públicos. No requiere cuenta, registro ni inicio de sesión.
+
+DATOS LOCALES
+
+El progreso, niveles, récords, estadísticas de juego y preferencias se guardan únicamente en el almacenamiento privado de la aplicación. La franja de edad seleccionada en la pantalla neutral también se guarda localmente; no se almacena la fecha de nacimiento. Estos datos se eliminan al borrar los datos de la aplicación o desinstalarla. DVGameLab no recibe una copia.
+
+PUBLICIDAD Y MENORES
+
+Las personas menores de 18 años y quienes todavía no hayan seleccionado una franja de edad juegan sin publicidad. En esos casos Crystal Trails no inicializa Google User Messaging Platform ni Google Mobile Ads y no realiza solicitudes publicitarias.
+
+Solo para personas que declaran tener 18 años o más, el juego puede mostrar un anuncio intersticial después de cada dos niveles completados y ofrecer voluntariamente un vídeo bonificado para obtener una vida. El contenido publicitario se limita a clasificación G.
+
+Para usuarios adultos, Google Mobile Ads Next-Gen y Google User Messaging Platform pueden recopilar o compartir automáticamente dirección IP o ubicación aproximada, interacciones con la aplicación y los anuncios, datos de diagnóstico e identificadores del dispositivo o publicitarios. Google los usa para servir y medir publicidad, analítica, prevención del fraude, seguridad y cumplimiento. Los datos se cifran durante la transmisión. La personalización depende del consentimiento y la normativa aplicable.
+
+Cuando sea obligatorio, el consentimiento se solicita antes de inicializar anuncios. La elección puede revisarse desde Opciones > Accesibilidad > Privacidad de anuncios cuando Google indique que esa entrada es necesaria.
+
+OTROS PERMISOS Y SERVICIOS
+
+Crystal Trails puede solicitar permiso de notificaciones para programar recordatorios locales. Los recordatorios se generan en el dispositivo y pueden desactivarse desde Opciones o desde Android. La aplicación no accede a contactos, cámara, micrófono ni archivos personales. No incluye compras integradas, chat, contenido generado por usuarios ni telemetría remota propia de DVGameLab.
+
+TERCEROS
+
+La información tratada por Google está sujeta también a la Política de Privacidad de Google: https://policies.google.com/privacy
+
+DERECHOS Y CONTACTO
+
+Puedes borrar los datos locales desde los ajustes de Android o desinstalando la aplicación. Para consultas de privacidad, escribe a dvgamelab@gmail.com. Para los datos tratados directamente por Google, consulta sus controles y su política de privacidad.
+
+CAMBIOS
+
+DVGameLab actualizará esta política si cambian los SDK, los datos tratados, las finalidades o las funciones en línea.

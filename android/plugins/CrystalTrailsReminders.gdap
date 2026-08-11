@@ -1,0 +1,11 @@
+[config]
+
+name="CrystalTrailsReminders"
+binary_type="local"
+binary="CrystalTrailsReminders.aar"
+
+[dependencies]
+
+local=[]
+remote=[]
+custom_maven_repos=[]

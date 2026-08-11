@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/pickup.gd" id="1_pickup"]
+[ext_resource type="Texture2D" path="res://assets/sprites/white_1px.png" id="2_pixel"]
+[ext_resource type="Script" path="res://scripts/gameplay/key_visual.gd" id="3_visual"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_key"]
+size = Vector2(15, 11)
+
+[node name="Key" type="Area2D"]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_pickup")
+kind = 3
+amount = 0
+score = 250
+idle_frames = PackedInt32Array()
+bob_amplitude = 2.0
+bob_speed = 2.0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_pixel")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("3_visual")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_key")

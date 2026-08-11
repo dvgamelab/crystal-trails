@@ -1,0 +1,53 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1_title"]
+[ext_resource type="Texture2D" path="res://assets/sprites/crystal.png" id="2_crystal"]
+[ext_resource type="Script" path="res://scripts/ui/level_select.gd" id="3_select"]
+[ext_resource type="Script" path="res://scripts/ui/options_menu.gd" id="4_options"]
+[ext_resource type="Script" path="res://scripts/ui/records_screen.gd" id="5_records"]
+[ext_resource type="Script" path="res://scripts/ui/credits_screen.gd" id="6_credits"]
+[ext_resource type="Script" path="res://scripts/ui/dev_screen.gd" id="7_dev"]
+[ext_resource type="Script" path="res://scripts/ui/story_screen.gd" id="8_story"]
+[ext_resource type="Script" path="res://scripts/ui/confirm_dialog.gd" id="93_confirm"]
+[ext_resource type="Script" path="res://scripts/ui/character_screen.gd" id="94_character"]
+
+[node name="TitleRoot" type="Node"]
+
+[node name="LevelSelect" type="CanvasLayer" parent="."]
+layer = 92
+script = ExtResource("3_select")
+panel_top = 4.0
+panel_bottom = 176.0
+panel_width = 304.0
+
+[node name="OptionsMenu" type="CanvasLayer" parent="."]
+layer = 92
+script = ExtResource("4_options")
+
+[node name="RecordsScreen" type="CanvasLayer" parent="."]
+layer = 92
+script = ExtResource("5_records")
+
+[node name="CreditsScreen" type="CanvasLayer" parent="."]
+layer = 92
+script = ExtResource("6_credits")
+
+[node name="CharacterScreen" type="CanvasLayer" parent="."]
+layer = 92
+script = ExtResource("94_character")
+
+[node name="DevScreen" type="CanvasLayer" parent="."]
+layer = 94
+script = ExtResource("7_dev")
+
+[node name="StoryScreen" type="CanvasLayer" parent="."]
+layer = 96
+script = ExtResource("8_story")
+
+[node name="TitleScreen" type="CanvasLayer" parent="."]
+layer = 90
+script = ExtResource("1_title")
+crystal_texture = ExtResource("2_crystal")
+
+[node name="ConfirmDialog" type="CanvasLayer" parent="."]
+script = ExtResource("93_confirm")

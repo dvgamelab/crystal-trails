@@ -1,0 +1,60 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss_turtle.gd" id="1_boss"]
+[ext_resource type="Resource" path="res://resources/enemy_boss_turtle.tres" id="2_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss_turtle.png" id="3_tex"]
+[ext_resource type="Script" path="res://scripts/utils/state_machine.gd" id="4_machine"]
+[ext_resource type="Script" path="res://scripts/enemies/states/boss_walk_state.gd" id="5_walk"]
+[ext_resource type="Script" path="res://scripts/enemies/states/boss_shell_state.gd" id="6_shell"]
+[ext_resource type="Script" path="res://scripts/enemies/states/boss_vulnerable_state.gd" id="7_vuln"]
+[ext_resource type="Script" path="res://scripts/enemies/states/boss_charge_state.gd" id="8_charge"]
+[ext_resource type="Script" path="res://scripts/enemies/states/boss_defeated_state.gd" id="9_defeated"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boss"]
+size = Vector2(42, 34)
+
+[node name="BossTurtle" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_boss")
+stats = ExtResource("2_stats")
+initial_facing = -1
+max_health = 12
+hits_per_phase = 4
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+texture = ExtResource("3_tex")
+hframes = 5
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_boss")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_boss")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("4_machine")
+initial_state = &"Walk"
+
+[node name="Walk" type="Node" parent="StateMachine"]
+script = ExtResource("5_walk")
+
+[node name="Shell" type="Node" parent="StateMachine"]
+script = ExtResource("6_shell")
+
+[node name="Vulnerable" type="Node" parent="StateMachine"]
+script = ExtResource("7_vuln")
+
+[node name="Charge" type="Node" parent="StateMachine"]
+script = ExtResource("8_charge")
+
+[node name="Defeated" type="Node" parent="StateMachine"]
+script = ExtResource("9_defeated")

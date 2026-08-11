@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/pickup.gd" id="1_pickup"]
+[ext_resource type="Texture2D" path="res://assets/sprites/crystal.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/gameplay/glow_light.gd" id="90_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_glow.png" id="91_halo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cry"]
+size = Vector2(10, 10)
+
+
+[node name="Crystal" type="Area2D"]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_pickup")
+kind = 1
+amount = 0
+score = 200
+color_index = 0
+idle_frames = PackedInt32Array()
+bob_amplitude = 2.0
+bob_speed = 1.8
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+hframes = 7
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_cry")
+
+[node name="Glow" type="PointLight2D" parent="."]
+texture = ExtResource("91_halo")
+texture_scale = 0.16
+script = ExtResource("90_glow")
+base_energy = 0.40
+pulse_amount = 0.28
+pulse_speed = 1.7

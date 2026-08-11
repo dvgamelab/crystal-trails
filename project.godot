@@ -1,0 +1,148 @@
+; Crystal Trails - configuracion del proyecto
+; Motor: Godot 4.7 stable
+; Resolucion interna 640x360, escalado entero, filtro nearest, landscape.
+
+config_version=5
+
+[admob]
+
+general/android/app_id="ca-app-pub-8925373215716658~3529816898"
+general/ios/enabled=false
+
+[application]
+
+config/name="Crystal Trails"
+config/description="Plataformas arcade: dibuja senderos de energia para escalar y aplastar."
+config/version="41"
+run/main_scene="res://scenes/ui/audience_gate.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.05, 0.043, 0.078, 1)
+boot_splash/show_image=false
+config/icon="res://assets/icon.png"
+
+[audio]
+
+buses/default_bus_layout="res://resources/default_bus_layout.tres"
+
+[autoload]
+
+EventBus="*res://scripts/core/event_bus.gd"
+AudienceProfile="*res://scripts/core/audience_profile.gd"
+AdService="*res://scripts/core/ad_service.gd"
+SaveSystem="*res://scripts/core/save_system.gd"
+Settings="*res://scripts/core/settings.gd"
+AudioManager="*res://scripts/core/audio_manager.gd"
+DevTools="*res://scripts/core/dev_tools.gd"
+GameManager="*res://scripts/core/game_manager.gd"
+ReminderService="*res://scripts/core/reminder_service.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep_height"
+window/stretch/scale_mode="integer"
+window/handheld/orientation=4
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/admob/plugin.cfg")
+
+[input]
+
+move_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":4194319,"script":null)
+, Object(InputEventKey,"device":-1,"physical_keycode":65,"script":null)
+, Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":-1.0,"script":null)
+, Object(InputEventJoypadButton,"device":-1,"button_index":13,"script":null)
+]
+}
+move_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":4194321,"script":null)
+, Object(InputEventKey,"device":-1,"physical_keycode":68,"script":null)
+, Object(InputEventJoypadMotion,"device":-1,"axis":0,"axis_value":1.0,"script":null)
+, Object(InputEventJoypadButton,"device":-1,"button_index":14,"script":null)
+]
+}
+move_up={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":4194320,"script":null)
+, Object(InputEventKey,"device":-1,"physical_keycode":87,"script":null)
+, Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":-1.0,"script":null)
+, Object(InputEventJoypadButton,"device":-1,"button_index":11,"script":null)
+]
+}
+move_down={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":4194322,"script":null)
+, Object(InputEventKey,"device":-1,"physical_keycode":83,"script":null)
+, Object(InputEventJoypadMotion,"device":-1,"axis":1,"axis_value":1.0,"script":null)
+, Object(InputEventJoypadButton,"device":-1,"button_index":12,"script":null)
+]
+}
+jump={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":32,"script":null)
+, Object(InputEventKey,"device":-1,"physical_keycode":90,"script":null)
+, Object(InputEventJoypadButton,"device":-1,"button_index":0,"script":null)
+]
+}
+trail={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":88,"script":null)
+, Object(InputEventKey,"device":-1,"physical_keycode":67,"script":null)
+, Object(InputEventJoypadButton,"device":-1,"button_index":2,"script":null)
+]
+}
+pause={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":4194305,"script":null)
+, Object(InputEventJoypadButton,"device":-1,"button_index":6,"script":null)
+]
+}
+debug_toggle={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":4194334,"script":null)
+]
+}
+debug_reset={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":82,"script":null)
+]
+}
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/ui.es.translation", "res://localization/ui.en.translation")
+locale/fallback="en"
+
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="player"
+2d_physics/layer_3="enemy"
+2d_physics/layer_4="trail"
+2d_physics/layer_5="hazard"
+2d_physics/layer_6="pickup"
+2d_physics/layer_7="one_way"
+2d_physics/layer_8="projectile"
+
+[physics]
+
+2d/default_gravity=1300.0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.094, 0.22, 0.847, 1)
+textures/canvas_textures/default_texture_filter=0
+textures/vram_compression/import_etc2_astc=true
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+anti_aliasing/quality/msaa_2d=0

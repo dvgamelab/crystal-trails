@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/enemy_frost_hopper.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/ice_world/frost_hopper.png" id="3"]
+[ext_resource type="Script" path="res://scripts/utils/state_machine.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/enemies/states/frost_hopper_state.gd" id="5"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(26, 20)
+
+[node name="FrostHopper" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1")
+stats = ExtResource("2")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -13)
+texture = ExtResource("3")
+hframes = 4
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -10)
+shape = SubResource("body")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("4")
+initial_state = &"Behavior"
+
+[node name="Behavior" type="Node" parent="StateMachine"]
+script = ExtResource("5")

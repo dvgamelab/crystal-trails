@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LevelConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/level_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+level_id = &"volcano_10"
+name_key = &"VOLCANO_LEVEL_10_NAME"
+tile_size = 32
+world_id = &"volcano"
+biome_id = &"volcano"
+tileset_path = "res://assets/tilesets/volcano_tileset.tres"
+terrain_art_path = "res://assets/generated/volcano_10_terrain.png"
+foreground_art_path = "res://assets/generated/volcano_10_foreground.png"
+authored_collision_from_alpha = false
+music_context = &"volcano_boss"
+heat_rate = 0.035
+is_boss_arena = true
+par_time = 180
+crystal_count = 0
+map = "....................\n....................\n....................\n....................\n....................\n....................\n............W.......\n....................\n....................\n..z....a....a..z....\n.P...B....B......G..\n####################\n####################"

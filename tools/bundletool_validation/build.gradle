@@ -1,0 +1,36 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:bundletool:1.18.0'
+    }
+}
+
+def bundlePath = providers.gradleProperty('bundle').orNull
+if (bundlePath == null || bundlePath.trim().isEmpty()) {
+    throw new GradleException('Falta -Pbundle=<ruta al AAB>.')
+}
+
+def bundletoolClasspath = buildscript.configurations.classpath
+
+tasks.register('validateBundle', JavaExec) {
+    group = 'verification'
+    description = 'Valida un Android App Bundle con el bundletool oficial.'
+    classpath = bundletoolClasspath
+    mainClass = 'com.android.tools.build.bundletool.BundleToolMain'
+    args 'validate', "--bundle=${file(bundlePath).absolutePath}"
+    standardOutput = new ByteArrayOutputStream()
+    doLast {
+        println 'bundletool 1.18.0: AAB válido.'
+    }
+}
+
+tasks.register('dumpBundleConfig', JavaExec) {
+    group = 'verification'
+    description = 'Muestra la configuración de entrega y alineación del AAB.'
+    classpath = bundletoolClasspath
+    mainClass = 'com.android.tools.build.bundletool.BundleToolMain'
+    args 'dump', 'config', "--bundle=${file(bundlePath).absolutePath}"
+}

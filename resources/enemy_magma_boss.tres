@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/enemy_stats.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+move_speed = 64.0
+gravity = 900.0
+max_fall_speed = 480.0
+score_value = 1400
+fragments = 4
+turn_at_ledges = false
+patrol_distance = 200.0
+detect_radius = 340.0

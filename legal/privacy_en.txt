@@ -1,0 +1,37 @@
+CRYSTAL TRAILS PRIVACY POLICY
+
+Last updated: August 11, 2026
+Controller: DVGameLab
+Contact: dvgamelab@gmail.com
+
+Crystal Trails is a platform game intended for a general audience. It does not require an account, registration, or sign-in.
+
+LOCAL DATA
+
+Progress, levels, records, gameplay statistics, and preferences are stored only in the app's private local storage. The age band selected on the neutral age screen is also stored locally; no date of birth is stored. This data is removed when app data is cleared or the app is uninstalled. DVGameLab does not receive a copy.
+
+ADVERTISING AND CHILDREN
+
+People under 18 and users who have not selected an age band play without advertising. In those cases Crystal Trails does not initialize Google User Messaging Platform or Google Mobile Ads and makes no advertising requests.
+
+Only for people who state that they are 18 or older, the game may show an interstitial after every two completed levels and may voluntarily offer a rewarded video for one extra life. Ad content is limited to a G rating.
+
+For adult users, Google Mobile Ads Next-Gen and Google User Messaging Platform may automatically collect or share an IP address or approximate location, app and ad interactions, diagnostic information, and device or advertising identifiers. Google uses this information for ad delivery and measurement, analytics, fraud prevention, security, and compliance. Data is encrypted in transit. Personalization depends on consent and applicable law.
+
+Where required, consent is requested before ads are initialized. The choice can be reviewed from Options > Accessibility > Ad privacy whenever Google indicates that this entry point is required.
+
+OTHER PERMISSIONS AND SERVICES
+
+Crystal Trails may request notification permission to schedule local reminders. Reminders are generated on the device and can be disabled in Options or Android settings. The app does not access contacts, camera, microphone, or personal files. It has no in-app purchases, chat, user-generated content, or DVGameLab-operated remote telemetry.
+
+THIRD PARTIES
+
+Information handled by Google is also governed by the Google Privacy Policy: https://policies.google.com/privacy
+
+RIGHTS AND CONTACT
+
+You can erase local data from Android settings or by uninstalling the app. For privacy questions, email dvgamelab@gmail.com. For data handled directly by Google, use Google's controls and privacy policy.
+
+CHANGES
+
+DVGameLab will update this policy if the SDKs, data handling, purposes, or online features change.

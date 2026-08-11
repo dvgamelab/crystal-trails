@@ -1,0 +1,62 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss_turtle.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/enemy_magma_boss.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/volcano/magma_boss.png" id="3"]
+[ext_resource type="Script" path="res://scripts/utils/state_machine.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/enemies/states/boss_walk_state.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/enemies/states/boss_shell_state.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/enemies/states/boss_vulnerable_state.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/enemies/states/boss_charge_state.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/enemies/states/boss_defeated_state.gd" id="9"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(48, 46)
+
+[node name="BossMagmaGolem" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1")
+stats = ExtResource("2")
+max_health = 15
+hits_per_phase = 5
+walk_time = PackedFloat32Array(2.1, 1.6, 1.2)
+shell_time = PackedFloat32Array(0.95, 0.8, 0.6)
+vulnerable_time = PackedFloat32Array(2.6, 2.1, 1.6)
+charge_speed = 320.0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -28)
+texture = ExtResource("3")
+hframes = 5
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -24)
+shape = SubResource("body")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("4")
+initial_state = &"Walk"
+
+[node name="Walk" type="Node" parent="StateMachine"]
+script = ExtResource("5")
+
+[node name="Shell" type="Node" parent="StateMachine"]
+script = ExtResource("6")
+
+[node name="Vulnerable" type="Node" parent="StateMachine"]
+script = ExtResource("7")
+
+[node name="Charge" type="Node" parent="StateMachine"]
+script = ExtResource("8")
+
+[node name="Defeated" type="Node" parent="StateMachine"]
+script = ExtResource("9")

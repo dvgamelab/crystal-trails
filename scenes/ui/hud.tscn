@@ -1,0 +1,17 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_life.png" id="2_life"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fragment.png" id="3_frag"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_powerup.png" id="4_powerup"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_clock.png" id="5_clock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/crystal.png" id="6_crystal"]
+
+[node name="Hud" type="CanvasLayer"]
+layer = 80
+script = ExtResource("1_hud")
+life_texture = ExtResource("2_life")
+fragment_texture = ExtResource("3_frag")
+powerup_texture = ExtResource("4_powerup")
+clock_texture = ExtResource("5_clock")
+crystal_texture = ExtResource("6_crystal")

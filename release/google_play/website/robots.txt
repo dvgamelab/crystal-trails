@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dvgamelab.github.io/crystal-trails/sitemap.xml

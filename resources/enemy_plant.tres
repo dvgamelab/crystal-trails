@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/enemy_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+move_speed = 0.0
+gravity = 1800.0
+max_fall_speed = 800.0
+score_value = 180
+fragments = 1
+turn_at_ledges = false
+patrol_distance = 0.0
+fly_amplitude = 0.0
+fly_frequency = 1.0
+detect_radius = 184.0
+telegraph_time = 0.55
+explode_radius = 0.0
+explode_active_time = 0.14
+leaves_puddle = false
+puddle_time = 1.0

@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/rising_tide.gd" id="1_tide"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tide_body.png" id="2_body"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tide_surface.png" id="3_surface"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tide"]
+size = Vector2(320, 4000)
+
+[node name="RisingTide" type="Node2D"]
+script = ExtResource("1_tide")
+
+[node name="Body" type="Sprite2D" parent="."]
+z_index = 20
+texture_repeat = 2
+centered = false
+texture = ExtResource("2_body")
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 64)
+
+[node name="Surface" type="Sprite2D" parent="."]
+z_index = 21
+texture_repeat = 2
+centered = false
+texture = ExtResource("3_surface")
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 8)
+
+[node name="Area" type="Area2D" parent="." groups=["lethal_zone"]]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Area"]
+shape = SubResource("RectangleShape2D_tide")

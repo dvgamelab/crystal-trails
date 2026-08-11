@@ -1,0 +1,4 @@
+# Fuentes, propuestas y respaldos de branding.
+# Las herramientas las leen como archivos, pero no deben importarse ni viajar
+# dentro del APK: el juego solo consume los derivados de assets/icon.png y
+# assets/android/.

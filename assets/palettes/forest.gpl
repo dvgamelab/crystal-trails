@@ -1,0 +1,30 @@
+GIMP Palette
+Name: Crystal Trails - Bosque
+Columns: 8
+# Paleta del mundo 1 (Bosque). Limitada a proposito (§7).
+# Cada mundo tendra su propio .gpl; el tileset y los sprites de un mundo NO
+# deben usar colores fuera de su paleta.
+ 26  20  32	outline
+ 12  40  44	outline crystal
+ 24  46  64	bg light
+   9  16  28	bg dark
+ 242 196 155	skin
+ 217 154 114	skin shadow
+  74  44  26	hair
+  47 184 168	tunic
+  29 138 128	tunic shadow
+  47  74 107	pants
+ 107  74  47	boots
+ 242 225  76	accent yellow
+ 126 242 225	crystal
+ 199 250 243	crystal light
+  92 176  74	grass
+  60 133  56	grass shadow
+ 122  84  58	dirt
+  92  61  43	dirt shadow
+ 110 116 130	stone
+  74  80  94	stone shadow
+ 140 146 160	stone light
+ 150 106  66	wood
+ 110  74  46	wood shadow
+ 255 255 255	white

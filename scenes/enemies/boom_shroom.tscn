@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boom_shroom.gd" id="1_shroom"]
+[ext_resource type="Resource" path="res://resources/enemy_shroom.tres" id="2_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shroom.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/explosion.png" id="4_boom"]
+[ext_resource type="Script" path="res://scripts/utils/state_machine.gd" id="5_machine"]
+[ext_resource type="Script" path="res://scripts/enemies/states/watch_state.gd" id="6_watch"]
+[ext_resource type="Script" path="res://scripts/enemies/states/telegraph_state.gd" id="7_telegraph"]
+[ext_resource type="Script" path="res://scripts/enemies/states/explode_state.gd" id="8_explode"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shroom"]
+size = Vector2(11, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_blast"]
+radius = 34.0
+
+[node name="BoomShroom" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_shroom")
+stats = ExtResource("2_stats")
+initial_facing = -1
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("3_tex")
+hframes = 3
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_shroom")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_shroom")
+
+[node name="Blast" type="Area2D" parent="."]
+visible = false
+position = Vector2(0, -8)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Blast"]
+shape = SubResource("CircleShape2D_blast")
+
+[node name="Sprite" type="Sprite2D" parent="Blast"]
+z_index = 40
+texture = ExtResource("4_boom")
+hframes = 4
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("5_machine")
+initial_state = &"Watch"
+
+[node name="Watch" type="Node" parent="StateMachine"]
+script = ExtResource("6_watch")
+
+[node name="Telegraph" type="Node" parent="StateMachine"]
+script = ExtResource("7_telegraph")
+
+[node name="Explode" type="Node" parent="StateMachine"]
+script = ExtResource("8_explode")

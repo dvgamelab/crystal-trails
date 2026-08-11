@@ -1,0 +1,19 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/trail_system.gd" id="1_system"]
+[ext_resource type="Resource" path="res://resources/trail_stats_default.tres" id="2_stats"]
+[ext_resource type="Resource" path="res://resources/trail_style_crystal.tres" id="3_style"]
+[ext_resource type="PackedScene" path="res://scenes/trails/trail_segment.tscn" id="4_segment"]
+[ext_resource type="PackedScene" path="res://scenes/fx/floating_text.tscn" id="5_text"]
+[ext_resource type="PackedScene" path="res://scenes/fx/spark_burst.tscn" id="6_burst"]
+
+[node name="TrailSystem" type="Node2D"]
+# El sendero es la acción principal del jugador: tiene que leerse por encima de
+# terreno authored (z=0), vegetación foreground (z=4) y entidades (z=5).
+z_index = 50
+script = ExtResource("1_system")
+stats = ExtResource("2_stats")
+style = ExtResource("3_style")
+segment_scene = ExtResource("4_segment")
+floating_text_scene = ExtResource("5_text")
+burst_scene = ExtResource("6_burst")

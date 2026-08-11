@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="LevelConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/level_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+level_id = &"ice_02"
+name_key = &"ICE_LEVEL_02_NAME"
+tile_size = 32
+world_id = &"ice"
+biome_id = &"ice"
+tileset_path = "res://assets/tilesets/ice_tileset.tres"
+background_path = "res://assets/backgrounds/world_ice_v20.png"
+terrain_art_path = "res://assets/generated/ice_02_terrain.png"
+foreground_art_path = "res://assets/generated/ice_02_foreground.png"
+authored_collision_from_alpha = false
+music_context = &"ice"
+friction_multiplier = 0.28
+par_time = 100.0
+crystal_count = 7
+map = "................................................................\n................................................................\n................................................................\n................................................................\n................................................................\n................................................................\n................................................................\n................................................................\n.........................................5.........6...B...7.G..\n.........................3.....C..4.f....#######.II#############\n...P...1......B..2....######..########III#######..##############\n#########III#######III######..########...#######..##############\n#########...#######...######..########...#######..##############\n#########...#######...######..########...#######..##############\n#########...#######...######..########...#######..##############"

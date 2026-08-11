@@ -1,0 +1,34 @@
+GIMP Palette
+Name: Crystal Trails - Ice World
+Columns: 8
+# Deterministic 30-color production palette. Alpha is binary in the atlas.
+  8  20  44	ink
+ 13  29  59	void
+ 16  42  80	navy
+ 23  66 115	deep blue
+ 32  89 139	blue shadow
+ 47 118 173	blue
+ 52 127 175	ice dark
+ 75 159 200	ice mid
+117 205 228	ice light
+147 229 242	cyan
+200 243 248	pale
+216 242 245	snow shade
+244 254 255	snow
+255 255 255	white
+ 36  38  62	rock dark
+ 54  58  87	rock
+ 80  89 121	rock mid
+113 128 157	rock light
+ 60  40 103	violet dark
+102  71 164	violet
+139 106 209	violet mid
+193 167 244	violet light
+140  91  43	gold dark
+215 166  74	gold
+255 227 155	gold light
+ 58  43  56	wood dark
+ 98  80 106	wood
+109 119 140	frosted metal
+201 199 184	bone
+ 50  72  97	frozen root

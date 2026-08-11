@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.library'
+}
+
+android {
+    namespace "com.crystaltrails.reminders"
+    compileSdk 36
+
+    defaultConfig {
+        minSdk 24
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // `godot-lib.jar` se extrae del .aar de la plantilla con extract_godot_lib.ps1.
+    //
+    // POR QUE `compileOnly` Y NO `implementation`: la biblioteca de Godot YA esta
+    // dentro de la aplicacion. Empaquetarla otra vez en este .aar duplicaria miles de
+    // clases y el enlazado fallaria con un choque de duplicados. Aqui solo se necesita
+    // para compilar contra `GodotPlugin`.
+    compileOnly files("libs/godot-lib.jar")
+}

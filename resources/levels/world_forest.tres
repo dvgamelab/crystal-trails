@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelSequence" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/level_sequence.gd" id="1_sequence"]
+[ext_resource type="Resource" path="res://resources/levels/level_01.tres" id="2_l01"]
+[ext_resource type="Resource" path="res://resources/levels/level_02.tres" id="3_l02"]
+[ext_resource type="Resource" path="res://resources/levels/level_03.tres" id="4_l03"]
+[ext_resource type="Resource" path="res://resources/levels/level_04.tres" id="5_l04"]
+[ext_resource type="Resource" path="res://resources/levels/level_05.tres" id="6_l05"]
+[ext_resource type="Resource" path="res://resources/levels/level_06.tres" id="7_l06"]
+[ext_resource type="Resource" path="res://resources/levels/level_07.tres" id="8_l07"]
+[ext_resource type="Resource" path="res://resources/levels/level_08.tres" id="9_l08"]
+[ext_resource type="Resource" path="res://resources/levels/level_09.tres" id="10_l09"]
+
+[resource]
+script = ExtResource("1_sequence")
+world_id = &"forest"
+name_key = &"WORLD_01_NAME"
+levels = Array[Resource]([ExtResource("2_l01"), ExtResource("3_l02"), ExtResource("4_l03"), ExtResource("5_l04"), ExtResource("6_l05"), ExtResource("7_l06"), ExtResource("8_l07"), ExtResource("9_l08"), ExtResource("10_l09")])

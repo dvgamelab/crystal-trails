@@ -1,0 +1,40 @@
+# Normalizacion de fin de linea: los archivos de texto de Godot son LF.
+* text=auto eol=lf
+*.gd    text eol=lf
+*.tscn  text eol=lf
+*.tres  text eol=lf
+*.godot text eol=lf
+*.cfg   text eol=lf
+*.csv   text eol=lf
+*.md    text eol=lf
+*.gpl   text eol=lf
+
+# --- Binarios: SIN Git LFS ---
+#
+# En H0 se dejaron reglas de LFS para el audio, previendo archivos grandes. Al
+# llegar H7 y anadir el audio de verdad, la decision se revirtio por dos motivos
+# concretos:
+#
+# 1. No se puede instalar. Git LFS no tiene instalador de ambito de usuario y el
+#    de maquina exige permisos de administrador, igual que Git for Windows. En
+#    este equipo no se puede montar sin intervencion manual.
+# 2. No hace falta. Todo el audio del proyecto son 1,7 MB de placeholders
+#    sintetizados, y todo el arte son PNG de 200 B a 25 kB. LFS anadiria una
+#    dependencia de red y una cuota a cada clon para no ahorrar nada, y rompe la
+#    posibilidad de ver el historial de un archivo.
+#
+# Los binarios se marcan como tal para que git no intente normalizar sus finales
+# de linea, que es lo que de verdad los corrompe.
+#
+# SI algun dia hay musica definitiva en OGG, atlas de 2048x2048 o video de la
+# ficha de tienda, entonces si vale la pena: se instala Git LFS con permisos de
+# administrador, se ejecuta `git lfs install` y se anaden aqui las extensiones
+# ANTES de meter el primer archivo grande.
+*.ogg  binary
+*.wav  binary
+*.mp3  binary
+*.ttf  binary
+*.otf  binary
+*.mp4  binary
+*.aab  binary
+*.png  binary

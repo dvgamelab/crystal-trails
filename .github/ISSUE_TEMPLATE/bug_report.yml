@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a reproducible problem in Crystal Trails.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping improve Crystal Trails. Do not include personal data or credentials.
+  - type: input
+    id: version
+    attributes:
+      label: Game version
+      placeholder: "v41"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and operating system
+      placeholder: "Pixel 8, Android 16 / Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Open…
+        2. Select…
+        3. Observe…
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots
+      description: Drag files here when they help reproduce the problem.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the existing issues for the same problem.
+          required: true
+        - label: This report contains no passwords, tokens, signing keys, or personal data.
+          required: true

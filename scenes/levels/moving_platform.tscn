@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/moving_platform.gd" id="1_platform"]
+[ext_resource type="Texture2D" path="res://assets/generated/world1_moving_platform.png" id="2_platform_art"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(64, 10)
+
+[node name="MovingPlatform" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_platform")
+travel = Vector2(96, 0)
+speed = 52.0
+
+[node name="Artwork" type="Sprite2D" parent="."]
+texture = ExtResource("2_platform_art")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_platform")

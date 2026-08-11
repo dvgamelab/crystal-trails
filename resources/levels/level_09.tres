@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LevelConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/level_config.gd" id="1_level_config"]
+
+[resource]
+script = ExtResource("1_level_config")
+level_id = &"level_09"
+name_key = &"LEVEL_09_NAME"
+tile_size = 32
+background_path = "res://assets/backgrounds/level_01_forest.png"
+terrain_art_path = "res://assets/generated/level_09_terrain.png"
+foreground_art_path = "res://assets/generated/level_09_foreground.png"
+map = "......................\n......................\nS....................S\nS....................S\nS.####..........####.S\nS....................S\nS....................S\nS....................S\nS....................S\nS..P.........T.....G.S\n######################\n######################"
+wind_force = 0
+friction_multiplier = 1
+gravity_multiplier = 1
+darkness = false
+enemy_speed_multiplier = 1
+is_boss_arena = true
+has_tide = false
+tide_speed = 12.0
+par_time = 180
+crystal_count = 0

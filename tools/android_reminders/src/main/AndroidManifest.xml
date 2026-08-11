@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        Permiso de notificaciones. Obligatorio a partir de Android 13 (API 33) y hay que
+        PEDIRLO en tiempo de ejecucion ademas de declararlo. En versiones anteriores se
+        concede solo por estar declarado.
+
+        Es el UNICO permiso que pide la aplicacion, y solo existe para esto.
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application>
+        <!--
+            Asi descubre Godot 4 el complemento: una entrada `plugin.v2` cuyo nombre es
+            el que se usara en `Engine.get_singleton()` y cuyo valor es la clase.
+            Sin esta linea el .aar se empaqueta y no lo llama nadie.
+        -->
+        <meta-data
+            android:name="org.godotengine.plugin.v2.CrystalTrailsReminders"
+            android:value="com.crystaltrails.reminders.RemindersPlugin" />
+
+        <!--
+            El receptor que dispara la notificacion cuando vence la alarma.
+            `exported=false`: solo lo puede despertar el AlarmManager del sistema en
+            nombre de esta aplicacion, nunca otra app.
+        -->
+        <receiver
+            android:name="com.crystaltrails.reminders.ReminderReceiver"
+            android:enabled="true"
+            android:exported="false" />
+    </application>
+</manifest>

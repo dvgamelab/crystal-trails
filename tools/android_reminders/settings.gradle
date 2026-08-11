@@ -1,0 +1,26 @@
+// Proyecto Gradle INDEPENDIENTE que produce el .aar del complemento de recordatorios.
+//
+// Vive fuera de `android/build` a proposito: esa carpeta la reinstala Godot cuando se
+// actualiza la plantilla de compilacion, y se llevaria por delante cualquier cosa que
+// dejemos dentro. Aqui el codigo sobrevive.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        // La MISMA version que declara android/build/config.gradle. Desalinearlas es la
+        // primera causa de que un .aar compile y luego no enlace dentro de la app.
+        id 'com.android.library' version '8.6.1'
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "crystaltrails-reminders"

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="PlayerStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/player_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+move_speed = 200.0
+acceleration = 1370.0
+ground_friction = 2400.0
+air_acceleration = 1400.0
+air_friction = 800.0
+turn_multiplier = 2.2
+jump_height = 65.0
+gravity = 2500.0
+fall_gravity = 3200.0
+max_fall_speed = 1040.0
+jump_cut_multiplier = 0.45
+coyote_time = 0.09
+jump_buffer_time = 0.12
+apex_hang_time = 0.2
+apex_threshold = 90.0
+apex_gravity_scale = 0.3
+land_freeze_time = 0.06
+hard_land_speed = 600.0
+land_squash = 1.25
+jump_stretch = 1.15
+squash_recovery = 0.12
+floor_snap_length = 8.0

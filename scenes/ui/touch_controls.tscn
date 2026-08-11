@@ -1,0 +1,38 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_touch"]
+[ext_resource type="Texture2D" path="res://assets/ui/joy_base.png" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/ui/joy_knob.png" id="3_knob"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_jump.png" id="4_jump"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_trail.png" id="5_trail"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_collapse.png" id="6_collapse"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_pause.png" id="7_pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_gear.png" id="8_gear"]
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_touch")
+
+[node name="Joystick" type="Node2D" parent="."]
+
+[node name="Base" type="Sprite2D" parent="Joystick"]
+texture = ExtResource("2_base")
+
+[node name="Knob" type="Sprite2D" parent="Joystick"]
+texture = ExtResource("3_knob")
+
+[node name="Jump" type="Sprite2D" parent="."]
+texture = ExtResource("4_jump")
+
+[node name="Trail" type="Sprite2D" parent="."]
+texture = ExtResource("5_trail")
+
+[node name="Collapse" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("6_collapse")
+
+[node name="Pause" type="Sprite2D" parent="."]
+texture = ExtResource("7_pause")
+
+[node name="Gear" type="Sprite2D" parent="."]
+texture = ExtResource("8_gear")

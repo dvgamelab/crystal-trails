@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="TrailStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/trail_stats.gd" id="1_trail_stats"]
+
+[resource]
+script = ExtResource("1_trail_stats")
+segment_size = 16
+segment_count = 6
+arc_rise = 52.0
+lifetime = 2.5
+blink_time = 0.4
+formation_time = 0.12
+max_simultaneous = 3
+cooldown = 0.24
+collapse_segment_delay = 0.045
+collapse_fall_speed = 880.0
+chain_window = 1.2
+max_multiplier = 16
+slow_motion_links = 4
+slow_motion_scale = 0.35
+slow_motion_duration = 0.22
+segment_pool_size = 72
+fx_pool_size = 12

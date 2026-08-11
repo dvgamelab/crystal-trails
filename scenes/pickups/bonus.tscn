@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/pickup.gd" id="1_pickup"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bonus.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/gameplay/glow_light.gd" id="90_glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_glow.png" id="91_halo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bonus"]
+size = Vector2(14, 12)
+
+
+[node name="Bonus" type="Area2D"]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_pickup")
+kind = 2
+amount = 10
+score = 2500
+bob_amplitude = 0.0
+bob_speed = 0.0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+hframes = 5
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bonus")
+
+[node name="Glow" type="PointLight2D" parent="."]
+texture = ExtResource("91_halo")
+texture_scale = 0.17
+script = ExtResource("90_glow")
+base_energy = 0.38
+pulse_amount = 0.18
+pulse_speed = 1.2

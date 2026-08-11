@@ -1,0 +1,30 @@
+*.zip
+
+# Android
+!android/
+
+# iOS
+!ios/
+
+/downloads/*
+!/downloads/.gitkeep
+
+# Crystal Trails vendors only the Android/GDScript runtime required by the
+# game. Upstream demos, other platforms and promotional assets are intentionally
+# omitted from the public game repository.
+/csharp/
+/docs/
+/gdscript/sample/
+/ios/
+/skills/
+/assets/*
+!/assets/flood_it_icon.svg
+!/assets/flood_it_icon.svg.import
+!/assets/format-interstitial.svg
+!/assets/format-interstitial.svg.import
+!/assets/format-rewarded-interstitial.svg
+!/assets/format-rewarded-interstitial.svg.import
+!/assets/google_play_icon.svg
+!/assets/google_play_icon.svg.import
+!/assets/icon-120.png
+!/assets/icon-120.png.import

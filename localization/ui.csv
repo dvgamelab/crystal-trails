@@ -1,0 +1,294 @@
+keys,es,en
+CHAR_YETI,Guardián de la Nieve,Snow Guardian
+CHAR_YETI_DESC,El antiguo protector de las cumbres heladas.,The ancient protector of the frozen peaks.
+UI_CHOOSE_WORLD,ELIGE REGIÓN,CHOOSE REGION
+WORLD_02_NAME,MONTAÑAS HELADAS,FROZEN MOUNTAINS
+WORLD_02_TAGLINE,El viento recuerda cada paso,The wind remembers every step
+ICE_LEVEL_01_NAME,11 · Primer deshielo,11 · First Thaw
+ICE_LEVEL_02_NAME,12 · Cristal quebradizo,12 · Brittle Crystal
+ICE_LEVEL_03_NAME,13 · Paso de la ventisca,13 · Blizzard Pass
+ICE_LEVEL_04_NAME,14 · Techo de agujas,14 · Needle Ceiling
+ICE_LEVEL_05_NAME,15 · El último refugio,15 · The Last Shelter
+ICE_LEVEL_06_NAME,16 · Madrigueras blancas,16 · White Burrows
+ICE_LEVEL_07_NAME,17 · Luces errantes,17 · Wandering Lights
+ICE_LEVEL_08_NAME,18 · Garganta glacial,18 · Glacial Gorge
+ICE_LEVEL_09_NAME,19 · Cumbre sin piedad,19 · Merciless Summit
+ICE_LEVEL_10_NAME,20 · Guardián de la ventisca,20 · Guardian of the Blizzard
+ICE_GUST_WARNING,¡SE ACERCA UNA VENTISCA!,BLIZZARD INCOMING!
+ICE_GUST_ACTIVE,VIENTO FUERTE,STRONG WIND
+GAME_TITLE,CRYSTAL TRAILS,CRYSTAL TRAILS
+GAME_TAGLINE,Dibuja el suelo. Déjalo caer.,Draw the ground. Drop it.
+UI_LEVEL_SELECT,Niveles,Levels
+UI_RECORDS,Récords,Records
+UI_QUIT_TO_TITLE,Salir al título,Quit to title
+UI_NO_RECORDS,Todavía no hay marcas,No records yet
+UI_NO_LEVELS,No hay niveles,No levels
+UI_RECORDS_LEGEND,tiempo · cadena · puntos,time · chain · score
+OPT_ACCESSIBILITY,Accesibilidad,Accessibility
+OPT_TELEMETRY,Enviar estadísticas,Send statistics
+OPT_TELEMETRY_NOTE,Desactivado por defecto. No se envía nada sin tu permiso.,Off by default. Nothing is sent without your consent.
+OPT_AD_PRIVACY,Privacidad de anuncios,Ad privacy
+OPT_AD_PRIVACY_NOTE,Puedes revisar o retirar tu elección de anuncios.,You can review or withdraw your ads choice.
+OPT_PRIVACY_POLICY,Política de privacidad,Privacy policy
+OPT_PRIVACY_POLICY_NOTE,Consulta cómo se tratan los datos y la protección de menores.,See how data and child protections are handled.
+OPT_PRIVACY_POLICY_UNAVAILABLE,La política no está disponible en este momento.,The policy is not available right now.
+OPT_PRIVACY_EMAIL,Contactar con DVGameLab,Contact DVGameLab
+AGE_GATE_TITLE,Selecciona tu edad,Select your age
+AGE_GATE_BODY,Elige tu grupo de edad para adaptar correctamente la experiencia.,Choose your age group so the experience can be configured correctly.
+AGE_GATE_LOCAL_NOTE,La elección se guarda solo en este dispositivo.,Your choice is stored only on this device.
+AGE_GATE_UNDER_13,Menos de 13 años,Under 13
+AGE_GATE_13_15,De 13 a 15 años,Ages 13–15
+AGE_GATE_16_17,De 16 a 17 años,Ages 16–17
+AGE_GATE_ADULT,18 años o más,18 or older
+OPT_LANGUAGE_SYSTEM,Idioma del sistema,System language
+OPT_LANGUAGE_ES,Español,Spanish
+OPT_LANGUAGE_EN,Inglés,English
+CREDITS_GAME,CRYSTAL TRAILS,CRYSTAL TRAILS
+CREDITS_ORIGINAL,"Juego, arte y música originales. El código del juego es original; usa los componentes de terceros acreditados abajo.","Original game, art and music. The game code is original; it uses the third-party components credited below."
+CREDITS_ENGINE,Motor: Godot Engine %s (licencia MIT),Engine: Godot Engine %s (MIT license)
+CREDITS_ADMOB,Publicidad: plugin Godot AdMob de Poing Studios v5.0.0 (licencia MIT),Ads: Poing Studios Godot AdMob plugin v5.0.0 (MIT license)
+UI_PLAY,Jugar,Play
+UI_CONTINUE,Continuar,Continue
+UI_OPTIONS,Opciones,Options
+UI_CREDITS,Créditos,Credits
+UI_QUIT,Salir,Quit
+UI_BACK,Volver,Back
+UI_PAUSED,Pausa,Paused
+UI_RESUME,Reanudar,Resume
+UI_RESTART,Reiniciar,Restart
+UI_GAME_OVER,Fin de la partida,Game Over
+UI_AD_REWARD_LIFE,Ver vídeo · +1 vida,Watch video · +1 life
+AD_REWARD_READY,Continúa desde el último punto de control.,Continue from the last checkpoint.
+AD_REWARD_LOADING,Preparando vídeo...,Preparing video...
+AD_REWARD_PLAYING,Reproduciendo anuncio...,Playing ad...
+AD_REWARD_UNAVAILABLE,No hay ningún vídeo disponible ahora.,No video is available right now.
+AD_REWARD_INCOMPLETE,El vídeo no se completó. No se concedió la vida.,The video was not completed. No life was granted.
+AD_REWARD_ERROR,El vídeo ha fallado. Puedes reintentar o salir.,The video failed. You can retry or quit.
+AD_REWARD_EARNED,Vida recuperada.,Life restored.
+UI_LEVEL_COMPLETE,Nivel completado,Level Complete
+UI_BEST_TIME,Mejor tiempo,Best Time
+UI_BEST_CHAIN,Mejor cadena,Best Chain
+UI_SECRETS_FOUND,Secretos encontrados,Secrets Found
+UI_LIVES,Vidas,Lives
+UI_FRAGMENTS,Fragmentos,Fragments
+OPT_AUDIO,Audio,Audio
+OPT_MASTER_VOLUME,Volumen general,Master Volume
+OPT_MUSIC_VOLUME,Música,Music
+OPT_SFX_VOLUME,Efectos,Sound Effects
+OPT_CONTROLS,Controles,Controls
+OPT_HANDEDNESS,Disposición,Layout
+OPT_RIGHT_HANDED,Diestro,Right-handed
+OPT_LEFT_HANDED,Zurdo,Left-handed
+OPT_TOUCH_SIZE,Tamaño de los controles,Control Size
+OPT_TOUCH_OPACITY,Opacidad,Opacity
+OPT_VIBRATION,Vibración,Vibration
+OPT_ONE_HAND_SCHEME,Esquema de una mano,One-handed Scheme
+OPT_SCREEN_SHAKE,Sacudida de pantalla,Screen Shake
+OPT_LANGUAGE,Idioma,Language
+OPT_ON,Activado,On
+OPT_OFF,Desactivado,Off
+OPT_TWO_THUMBS,Dos pulgares,Two thumbs
+OPT_ONE_HAND,Una mano,One hand
+OPT_MOVE_CONTROLS,Mover controles,Move controls
+OPT_MOVE_CONTROLS_HINT,Arrastra los controles y suelta,Drag the controls and release
+OPT_RESET,Restablecer,Reset
+UI_CLOSE,Cerrar,Close
+UI_DONE,Listo,Done
+UI_RETRY,Reintentar,Retry
+UI_SCORE,Puntuación,Score
+UI_TIME,Tiempo,Time
+UI_RECORD,Récord,Record
+UI_PHASE,Fase,Phase
+UI_CONTINUE_NEXT,Siguiente,Next
+UI_SECRET_FOUND,Encontrado,Found
+WORLD_01_NAME,Bosque,Forest
+LEVEL_01_NAME,Claro del bosque,Forest Clearing
+LEVEL_02_NAME,Sendas de viento,Windy Paths
+LEVEL_03_NAME,Rocío helado,Frozen Dew
+LEVEL_04_NAME,Copas ligeras,Light Canopy
+LEVEL_05_NAME,Marea de savia,Sap Tide
+LEVEL_06_NAME,Bosque profundo,Deep Woods
+LEVEL_07_NAME,Puentes vivos,Living Bridges
+LEVEL_08_NAME,Guarida del claro,Clearing Lair
+LEVEL_09_NAME,El caparazón antiguo,The Ancient Shell
+OPT_FLASH,Fogonazos de pantalla,Screen flashes
+UI_TIME_ATTACK,Contrarreloj,Time attack
+UI_PAR_TIME,Tiempo objetivo,Target time
+UI_PAR_BEATEN,Objetivo superado,Target beaten
+OPT_JOY_TAPS,Joystick + toques,Joystick + taps
+UI_STORY,Historia,Story
+STORY_SKIP,Saltar,Skip
+STORY_1,"El Bosque de Cristal vivía en calma bajo el Prisma, el gran cristal que sostenía la luz del mundo.","The Crystal Forest lived in peace beneath the Prism, the great crystal that held up the light of the world."
+STORY_2,"Una noche el Prisma se quebró en siete fragmentos. La marea negra empezó a subir, y del fondo del bosque despertó la Cáscara Antigua.","One night the Prism shattered into seven shards. The black tide began to rise, and from deep in the forest the Ancient Shell awoke."
+STORY_3,"La Cáscara se llevó a Nia, la hermana pequeña de Timy. A él solo le quedó lo que su abuela le había enseñado: cantarle a la luz hasta volverla sólida.","The Shell took Nia, Timy's little sister. All he had left was what his grandmother taught him: to sing to the light until it turns solid."
+STORY_4,"Con eso puede dibujar senderos en el aire, subir por ellos y dejarlos caer sobre lo que se le ponga delante. Siete fragmentos. Un bosque entero. Ve a por ella, Timy.","With that he can draw trails in the air, climb them, and drop them on whatever stands in his way. Seven shards. A whole forest. Go get her, Timy."
+DEV_TITLE,Modo desarrollador,Developer mode
+DEV_ENTER_CODE,Introduce el código,Enter the code
+DEV_WRONG_CODE,Código incorrecto,Wrong code
+DEV_DELETE,Borrar,Delete
+DEV_ENTER,Aceptar,Enter
+DEV_OVERRIDES_ACTIVE,Hay valores modificados: esto NO es el juego original,Values are modified: this is NOT the shipped game
+DEV_MOVEMENT,Movimiento del personaje,Character movement
+DEV_TRAILS,Senderos de cristal,Crystal trails
+DEV_TOUCH,Tacto y sensibilidad,Touch and sensitivity
+DEV_VIDEO,Gráficos y rendimiento,Graphics and performance
+DEV_RULES,Reglas de juego,Game rules
+DEV_JUMP_TO,Ir a un nivel,Jump to level
+DEV_DIAGNOSTICS,Diagnóstico,Diagnostics
+DEV_ACTIONS,Atajos y borrados,Shortcuts and wipes
+DEV_RESET_PAGE,Restaurar esta página,Reset this page
+DEV_JOY_CURVE,Curva del joystick,Joystick curve
+DEV_JOY_CURVE_NOTE,"Más alto = más control fino al poco recorrido, sin bajar la velocidad punta.","Higher = finer control near centre, without lowering top speed."
+DEV_JOY_TRAVEL,Recorrido del joystick,Joystick travel
+DEV_DEADZONE,Zona muerta,Deadzone
+DEV_SCHEME,Esquema,Scheme
+DEV_PARTICLES,Partículas,Particles
+DEV_SHOW_FPS,Mostrar FPS,Show FPS
+DEV_SHOW_HITBOXES,Mostrar colisiones,Show collisions
+DEV_VSYNC,Sincronía vertical,Vertical sync
+DEV_FPS_LIMIT,Límite de FPS,FPS limit
+DEV_UNLIMITED,Sin límite,Unlimited
+DEV_TIME_SCALE,Escala de tiempo,Time scale
+DEV_REQUIRE_CRYSTALS,Exigir todos los cristales,Require all crystals
+DEV_REQUIRE_CRYSTALS_NOTE,"Si está activo, la salida no se abre sin los 7 cristales del nivel.","When on, the exit stays shut until all 7 crystals are collected."
+DEV_LIVES,Vidas iniciales,Starting lives
+DEV_INVINCIBLE,Invulnerable,Invincible
+DEV_INVINCIBLE_NOTE,No protege de caerse al vacío ni de la marea.,Does not protect from falling out or from the tide.
+DEV_INFINITE_TRAILS,Senderos sin límite,Unlimited trails
+DEV_ENEMY_SPEED,Velocidad de enemigos,Enemy speed
+DEV_TIDE_SPEED,Velocidad de la marea,Tide speed
+DEV_UNLOCK_ALL,Abrir todos los niveles,Open all levels
+DEV_RESET_TUTORIAL,Reiniciar el tutorial,Reset tutorial
+DEV_UNLOCK_LEVELS,Desbloquear niveles en el save,Unlock levels in save
+DEV_CLEAR_RECORDS,Borrar récords y secretos,Clear records and secrets
+DEV_RESET_CALIBRATION,Restaurar toda la calibración,Reset all calibration
+DEV_DANGER,Sin vuelta atrás,No undo
+DEV_WIPE_SAVE,Borrar la partida,Wipe save
+DEV_RESET_PROGRESS,🔄 Reiniciar progreso,🔄 Reset progress
+DEV_RESET_CONFIRM,¿Quieres reiniciar todo el progreso?,Reset all progress?
+DEV_RESET_CONFIRM_DETAIL,"Se perderán todos los niveles, personajes, objetos y avances desbloqueados. No se tocan el idioma, el volumen ni el resto de ajustes.","You will lose every unlocked level, character, item and advance. Language, volume and the rest of the settings are untouched."
+DEV_RESET_CONFIRM_ACCEPT,Reiniciar,Reset
+DEV_RESET_DONE,Progreso reiniciado correctamente.,Progress reset successfully.
+REMINDER_TITLE,Crystal Trails,Crystal Trails
+REMINDER_GEMS,💎 ¡Tus gemas te están esperando!,💎 Your gems are waiting for you!
+REMINDER_ADVENTURE,🌈 Tu aventura continúa: aún quedan mundos por descubrir.,🌈 Your adventure goes on: there are still worlds to discover.
+REMINDER_CHALLENGE,👑 Un nuevo desafío te espera en Crystal Trails.,👑 A new challenge awaits you in Crystal Trails.
+UI_REMINDERS,Recordatorios,Reminders
+UI_REMINDERS_HINT,Avisos para retomar la aventura. El sistema decide si se muestran.,Nudges to pick the adventure back up. The system decides whether they show.
+DEV_DONE,Hecho,Done
+OPT_SCHEME,Esquema de controles,Control scheme
+OPT_SCHEME_NOTE,"Dos pulgares usa botones. Los otros dos usan gestos: toque = sendero, doble toque = salto.","Two thumbs uses buttons. The other two use gestures: tap = trail, double tap = jump."
+OPT_VIDEO,Gráficos,Graphics
+OPT_QUALITY,Calidad,Quality
+OPT_QUALITY_LOW,Baja,Low
+OPT_QUALITY_MEDIUM,Media,Medium
+OPT_QUALITY_HIGH,Alta,High
+OPT_QUALITY_ULTRA,Ultra,Ultra
+OPT_QUALITY_NOTE,"Ajusta partículas, iluminación, sombras y capas de fondo de golpe.","Sets particles, lighting, shadows and background layers at once."
+OPT_SCREEN_MODE,Modo de pantalla,Screen mode
+OPT_WINDOWED,Ventana,Windowed
+OPT_FULLSCREEN,Pantalla completa,Fullscreen
+OPT_BORDERLESS,Sin bordes,Borderless
+OPT_RESOLUTION,Resolución,Resolution
+OPT_RESOLUTION_AUTO,La del monitor,Monitor's own
+OPT_VSYNC,Sincronía vertical,Vertical sync
+OPT_FPS_LIMIT,Límite de FPS,FPS limit
+OPT_UNLIMITED,Sin límite,Unlimited
+OPT_UI_SCALE,Escala de interfaz,Interface scale
+OPT_UI_SCALE_NOTE,"Agranda menús y HUD sin cambiar el tamaño del pixel art.","Enlarges menus and HUD without changing the pixel art size."
+OPT_PARTICLES,Partículas,Particles
+OPT_LIGHTING,Iluminación,Lighting
+OPT_SHADOWS,Sombras,Shadows
+OPT_PARALLAX,Profundidad del fondo,Background depth
+OPT_CRT,Filtro CRT,CRT filter
+OPT_SCANLINES,Líneas de barrido,Scanlines
+OPT_RETRO_FX_NOTE,"Desactivados por defecto: en pantallas pequeñas restan legibilidad.","Off by default: on small screens they hurt readability."
+OPT_RESET_VIDEO,Restaurar gráficos,Reset graphics
+NOTIFY_SECRET,¡Secreto encontrado!,Secret found!
+NOTIFY_POWERUP,Potenciador activo,Power-up active
+NOTIFY_CHECKPOINT,Punto de control,Checkpoint reached
+UI_CANCEL,Cancelar,Cancel
+UI_CONFIRM_TITLE,¿Seguro?,Are you sure?
+UI_CONFIRM_RESET,"Se perderán los ajustes que hayas cambiado.","The settings you changed will be lost."
+UI_CONFIRM_RESET_DO,Restaurar,Reset
+UI_CONFIRM_QUIT,"Perderás lo conseguido en este nivel.","You will lose your progress in this level."
+OPT_KEYS,Teclas,Keys
+OPT_PRESS_KEY,Pulsa una tecla...,Press a key...
+OPT_KEY_SWAPPED,Intercambiada con %s,Swapped with %s
+ACTION_MOVE_LEFT,Izquierda,Left
+ACTION_MOVE_RIGHT,Derecha,Right
+ACTION_MOVE_UP,Arriba,Up
+ACTION_MOVE_DOWN,Abajo,Down
+ACTION_JUMP,Saltar,Jump
+ACTION_TRAIL,Sendero,Trail
+ACTION_PAUSE,Pausa,Pause
+UI_PERSONALIZATION,Personalización,Customization
+UI_CHARACTERS,Protagonista,Hero
+UI_TUNICS,Túnica,Tunic
+UI_ACCESSORIES,Accesorio,Accessory
+UI_FRAGMENTS_BALANCE,Fragmentos disponibles,Available fragments
+UI_DEFEAT_BOSS,Derrota al jefe,Defeat the boss
+UI_NEW_CHARACTER,Nuevo personaje,New character
+CHAR_TIMY,Timy,Timy
+CHAR_TIMY_DESC,Aprendiz del Bosque de Cristal.,Apprentice of the Crystal Forest.
+CHAR_NIA,Nia,Nia
+CHAR_NIA_DESC,Exploradora de la luz sólida.,Explorer of solid light.
+CHAR_GUARDIAN,Guardián del Bosque,Forest Guardian
+CHAR_GUARDIAN_DESC,Espíritu liberado de la Cáscara Antigua.,Spirit freed from the Ancient Shell.
+TUNIC_AQUA,Aguamarina,Aquamarine
+TUNIC_EMBER,Brasa,Ember
+TUNIC_AMETHYST,Amatista,Amethyst
+TUNIC_MOON,Luz lunar,Moonlight
+ACCESSORY_NONE,Sin accesorio,No accessory
+ACCESSORY_SCARF,Bufanda dorada,Golden scarf
+ACCESSORY_PACK,Mochila exploradora,Explorer pack
+ACCESSORY_CROWN,Corona prismática,Prism crown
+STORY_NIA_3,"La Cáscara se llevó a Timy, el hermano mayor de Nia. A ella solo le quedó lo que su abuela le había enseñado: cantarle a la luz hasta volverla sólida.","The Shell took Timy, Nia's older brother. All she had left was what their grandmother taught her: to sing to the light until it turns solid."
+STORY_NIA_4,"Con eso puede dibujar senderos en el aire, subir por ellos y dejarlos caer sobre lo que se le ponga delante. Siete fragmentos. Un bosque entero. Ve a por él, Nia.","With that she can draw trails in the air, climb them, and drop them on whatever stands in her way. Seven shards. A whole forest. Go get him, Nia."
+EPILOGUE_FOREST_1,"La Cáscara Antigua se desploma y la costra negra se resquebraja como barro seco. Debajo no hay un monstruo: hay un guardián muy viejo, y respira.","The Ancient Shell collapses and the black crust cracks like dry mud. Underneath there is no monster: there is a very old guardian, and it breathes."
+EPILOGUE_FOREST_2,"El caparazón se abre y deja salir a Nia. «No era yo quien te atacaba», dice el guardián con una voz que suena a madera. «Gracias por devolverme el nombre.»","The shell opens and lets Nia out. ""It was not me attacking you,"" says the guardian in a voice like creaking wood. ""Thank you for giving me back my name."""
+EPILOGUE_FOREST_NIA_2,"El caparazón se abre y deja salir a Timy. «No era yo quien te atacaba», dice el guardián con una voz que suena a madera. «Gracias por devolverme el nombre.»","The shell opens and lets Timy out. ""It was not me attacking you,"" says the guardian in a voice like creaking wood. ""Thank you for giving me back my name."""
+EPILOGUE_FOREST_3,"Antes de hundirse en el musgo señala al norte, donde el cielo se vuelve blanco. «La costra ya ha subido a las cumbres heladas. Allí duerme otro como yo, y nadie le ha cantado todavía.»","Before sinking into the moss it points north, where the sky turns white. ""The crust has already reached the frozen peaks. Another like me sleeps there, and no one has sung to it yet."""
+UI_ABILITY,Habilidad,Ability
+ABILITY_NONE,Sin habilidad especial.,No special ability.
+ABILITY_GUARDIAN,"Raíces de cristal: sus senderos tardan una cuarta parte más en desvanecerse.","Crystal roots: his trails take a quarter longer to fade."
+CHAR_LAVA,Guerrero de Lava,Lava Warrior
+CHAR_LAVA_DESC,"Se enfrió dentro de la colada y salió andando.","It cooled inside the flow and walked back out."
+ABILITY_LAVA,"Piel de basalto: sus senderos son de fuego y el volcán le calienta un tercio menos.","Basalt skin: his trails are made of fire and the volcano heats him a third slower."
+ABILITY_TIMY,"Buen oído: la cadena tarda más en cerrarse.","Good ear: the chain takes longer to close."
+ABILITY_NIA,"Mano rápida: sus arcos cuajan antes.","Quick hand: her arcs set faster."
+ABILITY_YETI,"Alud: senderos de roca cuyo derrumbe cae con más peso.","Avalanche: rock trails whose collapse falls with more weight."
+TUNIC_FX_EMBER,Cadencia: puedes invocar arcos más seguidos.,Cadence: you can summon arcs closer together.
+TUNIC_FX_AMETHYST,La cadena tarda más en cerrarse.,The chain takes longer to close.
+TUNIC_FX_MOON,Los arcos cuajan casi al instante.,Arcs set almost instantly.
+ACC_FX_SCARF,Más margen para saltar al salir de un borde.,More margin to jump after leaving an edge.
+ACC_FX_EXPLORER_PACK,"Conservas los potenciadores al morir, salvo el escudo.","You keep your power-ups on death, except the shield."
+ACC_FX_PRISM_CROWN,La primera muerte de cada nivel no gasta vida.,The first death of each level costs no life.
+UI_RESONANCE,✦ Resuena: potencia la habilidad de este personaje.,✦ Resonates: it empowers this character's ability.
+UI_CHEST_OFFER,◆ El cofre — elige un poder para el nivel siguiente,◆ The chest — pick a power for the next level
+BOON_BRIDGE,Puente,Bridge
+BOON_BRIDGE_DESC,Tus arcos salen planos: cruzas sin caer en el hueco.,Your arcs come out flat: you cross without dropping into the gap.
+BOON_SHIELD,Escudo,Shield
+BOON_SHIELD_DESC,Empiezas el nivel con escudo.,You start the level with a shield.
+BOON_CADENCE,Cadencia doble,Double cadence
+BOON_CADENCE_DESC,La espera entre arcos se reduce a la mitad.,The wait between arcs is halved.
+DEV_REMINDER_TEST,Recordatorios en minutos,Reminders in minutes
+DEV_REMINDER_TEST_HINT,"Ahora avisan a los 2, 5 y 10 minutos. Cierra el juego para probarlo.","They now fire at 2, 5 and 10 minutes. Close the game to test it."
+VOLCANO_LEVEL_01_NAME,21 · Primera colada,21 · First Flow
+VOLCANO_LEVEL_02_NAME,22 · Costra fina,22 · Thin Crust
+VOLCANO_LEVEL_03_NAME,23 · Aliento de la caldera,23 · Breath of the Caldera
+VOLCANO_LEVEL_04_NAME,24 · Bocas abiertas,24 · Open Mouths
+VOLCANO_LEVEL_05_NAME,25 · Pozo ascendente,25 · The Rising Shaft
+VOLCANO_LEVEL_06_NAME,26 · Techo de brasa,26 · Ember Ceiling
+VOLCANO_LEVEL_07_NAME,27 · Ceniza cerrada,27 · Closed Ash
+VOLCANO_LEVEL_08_NAME,28 · Lluvia de bombas,28 · Bomb Rain
+VOLCANO_LEVEL_09_NAME,29 · Garganta de fuego,29 · Throat of Fire
+VOLCANO_LEVEL_10_NAME,30 · El Gólem de Magma,30 · The Magma Golem
+WORLD_03_NAME,TIERRAS VOLCÁNICAS,VOLCANIC LANDS
+VOLCANO_HEAT_WARNING,Te estás abrasando,You are burning up
+EPILOGUE_ICE_1,"La ventisca se para de golpe. Bajo la costra negra hay una tortuga blanca del tamaño de una casa, y lleva tanto tiempo quieta que la nieve le ha hecho cumbre en el lomo.","The blizzard stops dead. Under the black crust there is a white turtle the size of a house, and it has been still so long that the snow has built a summit on its back."
+EPILOGUE_ICE_2,"«Yo era el que traía el invierno bueno», dice sin abrir los ojos. «El que trae este no vive aquí. Vino del sur, y allí la costra no se hiela: arde.»","""I was the one who brought the good winter,"" it says without opening its eyes. ""Whoever brings this one does not live here. It came from the south, and down there the crust does not freeze: it burns."""
+EPILOGUE_ICE_3,"Al sur, más allá de la última cumbre, el cielo no es blanco ni azul. Es naranja, y late.","To the south, beyond the last summit, the sky is neither white nor blue. It is orange, and it beats."
+EPILOGUE_VOLCANO_1,"El Gólem de Magma se abre por las juntas y la luz se le escapa por dentro hasta que solo queda la piedra. Lo que cae al suelo no es ceniza: es costra, y por fin está fría.","The Magma Golem splits at its joints and the light drains out of it until only the stone is left. What falls to the ground is not ash: it is crust, and at last it is cold."
+EPILOGUE_VOLCANO_2,"De la colada sale andando algo con forma de persona. Se enfrió ahí dentro esperando a que alguien apagase al gólem, y ahora camina detrás sin decir nada.","Something shaped like a person walks out of the flow. It cooled in there waiting for someone to put the golem out, and now it walks behind without saying a word."
+EPILOGUE_VOLCANO_3,"Señala una grieta en la pared de la caldera. Dentro no hay fuego: hay cristal, kilómetros de cristal, y algo se mueve muy al fondo.","It points at a crack in the caldera wall. Inside there is no fire: there is crystal, miles of crystal, and something is moving far down at the bottom."

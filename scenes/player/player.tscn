@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player_hd.png" id="2_sprite"]
+[ext_resource type="Resource" path="res://resources/player_stats_default.tres" id="3_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shield.png" id="4_shield"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_glow.png" id="5_glow"]
+[ext_resource type="Script" path="res://scripts/gameplay/avatar_adornment.gd" id="6_adornment"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(8, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(6, 16)
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 5
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("1_player")
+stats = ExtResource("3_stats")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -12)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_sprite")
+hframes = 24
+
+[node name="Adornment" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(0, -12)
+script = ExtResource("6_adornment")
+
+[node name="Light" type="PointLight2D" parent="."]
+enabled = false
+position = Vector2(0, -12)
+energy = 1.4
+texture = ExtResource("5_glow")
+
+[node name="Shield" type="Sprite2D" parent="."]
+visible = false
+z_index = 2
+position = Vector2(0, -12)
+texture = ExtResource("4_shield")
+hframes = 2
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 148
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_hurt")

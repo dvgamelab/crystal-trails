@@ -1,0 +1,50 @@
+# --- Godot 4 ---
+.godot/
+/android/
+/builds/
+
+# --- Secretos de firma: NUNCA versionar (ver docs/RELEASE.md) ---
+# Godot 4.2+ separa los presets (sin secretos, versionables) de las
+# credenciales (rutas de keystore y contrasenas, privadas).
+export_credentials.cfg
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+*.credential.xml
+google-services.json
+local.properties
+/export/*.local.cfg
+
+# --- Sistema / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# --- Logs y temporales ---
+*.log
+/logs/
+/tmp/
+
+# Plantilla de compilacion de Android: la reinstala Godot desde android_source.zip.
+# Son 200 MB de codigo generado que no editamos y que se regenera con
+# --install-android-build-template.
+android/build/
+tools/android_reminders/build/
+tools/android_reminders/.gradle/
+tools/android_reminders/libs/godot-lib.jar
+tools/bundletool_validation/build/
+tools/bundletool_validation/.gradle/
+
+# Sidecars regenerables del material de tienda (no forman parte de la web).
+/release/google_play/**/*.import
+/release/google_play/asset_manifest.*.translation

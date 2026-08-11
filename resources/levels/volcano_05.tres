@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="LevelConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/level_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+level_id = &"volcano_05"
+name_key = &"VOLCANO_LEVEL_05_NAME"
+tile_size = 32
+world_id = &"volcano"
+biome_id = &"volcano"
+tileset_path = "res://assets/tilesets/volcano_tileset.tres"
+terrain_art_path = "res://assets/generated/volcano_05_terrain.png"
+foreground_art_path = "res://assets/generated/volcano_05_foreground.png"
+authored_collision_from_alpha = false
+music_context = &"volcano"
+heat_rate = 0.04
+has_tide = true
+tide_speed = 5.0
+par_time = 134
+crystal_count = 7
+map = ".........G......................................................\n.......#####....................................................\n.....7.......z..................................................\n.....===........................................................\n..6.......===...................................................\n.......z........................................................\n..===.......5...................................................\n.......===......................................................\n..4.......z.....................................................\n..===.......3...................................................\n.......===......................................................\n..2..1.B....C...................................................\n..f...f...B.....................................................\n.P.####..####...................................................\n###LL####LL#####################################################"

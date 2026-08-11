@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest an improvement for Crystal Trails.
+title: "[Idea]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Player need or problem
+      description: What player experience would this improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Explain the idea and how it fits the trail-building mechanic.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the existing issues for a similar proposal.
+          required: true
+        - label: The proposal does not include third-party copyrighted assets.
+          required: true

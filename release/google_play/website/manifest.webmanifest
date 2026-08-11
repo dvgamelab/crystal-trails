@@ -1,0 +1,18 @@
+{
+  "name": "Crystal Trails",
+  "short_name": "Crystal Trails",
+  "description": "2D pixel-art action platformer by DVGameLab.",
+  "lang": "es",
+  "start_url": "/crystal-trails/",
+  "scope": "/crystal-trails/",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#07142d",
+  "icons": [
+    {
+      "src": "assets/crystal-trails-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

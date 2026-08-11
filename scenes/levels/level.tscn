@@ -1,0 +1,209 @@
+[gd_scene load_steps=55 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/level.gd" id="1_level"]
+[ext_resource type="Resource" path="res://resources/levels/level_01.tres" id="2_config"]
+[ext_resource type="TileSet" path="res://assets/tilesets/forest_tileset.tres" id="3_tileset"]
+[ext_resource type="TileSet" path="res://assets/tilesets/secret_tileset.tres" id="4_secret_tileset"]
+[ext_resource type="Script" path="res://scripts/gameplay/authored_terrain_layer.gd" id="101_terrain"]
+[ext_resource type="Script" path="res://scripts/ui/story_screen.gd" id="102_story"]
+[ext_resource type="PackedScene" path="res://scenes/levels/bounce_shroom.tscn" id="103_shroom"]
+[ext_resource type="PackedScene" path="res://scenes/levels/breakable_block.tscn" id="104_block"]
+[ext_resource type="PackedScene" path="res://scenes/levels/air_current.tscn" id="105_current"]
+[ext_resource type="PackedScene" path="res://scenes/levels/crystal_switch.tscn" id="106_switch"]
+[ext_resource type="PackedScene" path="res://scenes/levels/gate_door.tscn" id="107_door"]
+[ext_resource type="PackedScene" path="res://scenes/levels/vine.tscn" id="108_vine"]
+[ext_resource type="Script" path="res://scripts/gameplay/game_camera.gd" id="5_camera"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="PackedScene" path="res://scenes/trails/trail_system.tscn" id="7_trails"]
+[ext_resource type="PackedScene" path="res://scenes/levels/rising_tide.tscn" id="8_tide"]
+[ext_resource type="PackedScene" path="res://scenes/levels/checkpoint.tscn" id="9_checkpoint"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_goal.tscn" id="10_goal"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/fragment.tscn" id="11_fragment"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/crystal.tscn" id="12_crystal"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/bonus.tscn" id="13_bonus"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/key.tscn" id="13_key"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/powerup.tscn" id="14_powerup"]
+[ext_resource type="PackedScene" path="res://scenes/levels/moving_platform.tscn" id="15_platform"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/electric_slug.tscn" id="16_slug"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mecha_bat.tscn" id="17_bat"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boom_shroom.tscn" id="18_shroom"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/wall_climber.tscn" id="19_climber"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/carnivorous_plant.tscn" id="20_plant"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/boss_turtle.tscn" id="21_boss"]
+[ext_resource type="Script" path="res://scripts/gameplay/powerup_system.gd" id="22_powerups"]
+[ext_resource type="Script" path="res://scripts/gameplay/secret_tracker.gd" id="23_secret"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="24_touch"]
+[ext_resource type="PackedScene" path="res://scenes/ui/options_menu.tscn" id="25_options"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="31_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="26_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/results_panel.tscn" id="27_results"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over_panel.tscn" id="35_over"]
+[ext_resource type="Script" path="res://scripts/ui/debug_overlay.gd" id="28_debug"]
+[ext_resource type="Script" path="res://scripts/ui/dev_screen.gd" id="34_dev"]
+[ext_resource type="Script" path="res://scripts/gameplay/parallax_sky.gd" id="36_sky"]
+[ext_resource type="Script" path="res://scripts/gameplay/shadow_layer.gd" id="37_shadows"]
+[ext_resource type="Script" path="res://scripts/gameplay/fx_pool.gd" id="32_fx"]
+[ext_resource type="PackedScene" path="res://scenes/levels/hint_zone.tscn" id="33_hint"]
+[ext_resource type="Script" path="res://scripts/ui/notifier.gd" id="92_notify"]
+[ext_resource type="Script" path="res://scripts/ui/confirm_dialog.gd" id="93_confirm"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/boss_yeti.tscn" id="94_yeti"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/frost_hopper.tscn" id="95_hopper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ice_wisp.tscn" id="96_wisp"]
+[ext_resource type="PackedScene" path="res://scenes/levels/fragile_ice_platform.tscn" id="97_fragile"]
+[ext_resource type="PackedScene" path="res://scenes/levels/warmth_beacon.tscn" id="98_warm"]
+[ext_resource type="PackedScene" path="res://scenes/levels/falling_icicle.tscn" id="99_icicle"]
+[ext_resource type="Script" path="res://scripts/gameplay/world2/ice_world_controller.gd" id="100_ice"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/magma_salamander.tscn" id="109_w3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ember_wisp.tscn" id="110_w3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/scoria_golem.tscn" id="111_w3"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/boss_magma_golem.tscn" id="112_w3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ash_bird.tscn" id="113_w3"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/fire_spout.tscn" id="114_w3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kill"]
+size = Vector2(640, 64)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_level")
+config = ExtResource("2_config")
+player_scene = ExtResource("6_player")
+checkpoint_scene = ExtResource("9_checkpoint")
+goal_scene = ExtResource("10_goal")
+fragment_scene = ExtResource("11_fragment")
+crystal_scene = ExtResource("12_crystal")
+bonus_scene = ExtResource("13_bonus")
+key_scene = ExtResource("13_key")
+powerup_scene = ExtResource("14_powerup")
+platform_scene = ExtResource("15_platform")
+slug_scene = ExtResource("16_slug")
+bat_scene = ExtResource("17_bat")
+shroom_scene = ExtResource("18_shroom")
+climber_scene = ExtResource("19_climber")
+plant_scene = ExtResource("20_plant")
+boss_scene = ExtResource("21_boss")
+yeti_boss_scene = ExtResource("94_yeti")
+frost_hopper_scene = ExtResource("95_hopper")
+ice_wisp_scene = ExtResource("96_wisp")
+fragile_ice_scene = ExtResource("97_fragile")
+warmth_beacon_scene = ExtResource("98_warm")
+falling_icicle_scene = ExtResource("99_icicle")
+bounce_shroom_scene = ExtResource("103_shroom")
+breakable_block_scene = ExtResource("104_block")
+air_current_scene = ExtResource("105_current")
+crystal_switch_scene = ExtResource("106_switch")
+gate_door_scene = ExtResource("107_door")
+vine_scene = ExtResource("108_vine")
+hint_scene = ExtResource("33_hint")
+magma_salamander_scene = ExtResource("109_w3")
+ember_wisp_scene = ExtResource("110_w3")
+scoria_golem_scene = ExtResource("111_w3")
+magma_boss_scene = ExtResource("112_w3")
+ash_bird_scene = ExtResource("113_w3")
+fire_spout_scene = ExtResource("114_w3")
+
+[node name="ParallaxSky" type="Node2D" parent="."]
+script = ExtResource("36_sky")
+
+[node name="Tiles" type="TileMapLayer" parent="."]
+tile_set = ExtResource("3_tileset")
+script = ExtResource("101_terrain")
+
+[node name="SecretTiles" type="TileMapLayer" parent="."]
+scale = Vector2(2, 2)
+tile_set = ExtResource("4_secret_tileset")
+
+[node name="AuthoredSecret" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+centered = false
+
+[node name="BackDecorTiles" type="TileMapLayer" parent="."]
+z_index = -10
+collision_enabled = false
+tile_set = ExtResource("3_tileset")
+
+[node name="DecorTiles" type="TileMapLayer" parent="."]
+z_index = -5
+collision_enabled = false
+tile_set = ExtResource("3_tileset")
+
+[node name="FrontDecorTiles" type="TileMapLayer" parent="."]
+z_index = 5
+collision_enabled = false
+tile_set = ExtResource("3_tileset")
+
+[node name="AuthoredTerrain" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+centered = false
+
+[node name="ShadowLayer" type="Node2D" parent="."]
+script = ExtResource("37_shadows")
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="AuthoredForeground" type="Sprite2D" parent="."]
+visible = false
+z_index = 4
+texture_filter = 1
+centered = false
+
+[node name="TrailSystem" parent="." instance=ExtResource("7_trails")]
+z_index = 50
+scale = Vector2(2, 2)
+
+[node name="RisingTide" parent="." instance=ExtResource("8_tide")]
+
+[node name="PowerupSystem" type="Node" parent="."]
+script = ExtResource("22_powerups")
+
+[node name="FxPool" type="Node2D" parent="."]
+script = ExtResource("32_fx")
+
+[node name="SecretTracker" type="Node" parent="."]
+script = ExtResource("23_secret")
+
+[node name="KillZone" type="Area2D" parent="." groups=["lethal_zone", "kill_zone"]]
+collision_layer = 16
+collision_mask = 2
+
+[node name="Shape" type="CollisionShape2D" parent="KillZone"]
+shape = SubResource("RectangleShape2D_kill")
+
+[node name="Darkness" type="CanvasModulate" parent="."]
+visible = false
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("5_camera")
+
+[node name="IceWorldController" type="CanvasLayer" parent="."]
+script = ExtResource("100_ice")
+
+[node name="TouchControls" parent="." instance=ExtResource("24_touch")]
+
+[node name="OptionsMenu" parent="." instance=ExtResource("25_options")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("31_pause")]
+
+[node name="Hud" parent="." instance=ExtResource("26_hud")]
+
+[node name="ResultsPanel" parent="." instance=ExtResource("27_results")]
+
+[node name="StoryScreen" type="CanvasLayer" parent="."]
+layer = 96
+script = ExtResource("102_story")
+
+[node name="GameOverPanel" parent="." instance=ExtResource("35_over")]
+
+[node name="DevScreen" type="CanvasLayer" parent="."]
+layer = 94
+script = ExtResource("34_dev")
+
+[node name="DebugOverlay" type="CanvasLayer" parent="."]
+script = ExtResource("28_debug")
+
+[node name="Notifier" type="CanvasLayer" parent="."]
+script = ExtResource("92_notify")
+
+[node name="ConfirmDialog" type="CanvasLayer" parent="."]
+script = ExtResource("93_confirm")

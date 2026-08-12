@@ -363,10 +363,16 @@ func _test_reminders() -> void:
 	_check(scheduled.is_empty(),
 			"y sin permiso no se programa nada (%d entradas)" % scheduled.size())
 
+	# CONECTAR EL COMPLEMENTO PIDE EL PERMISO. Este era el fallo real de Android 13+:
+	# `_resolve_backend()` lo asignaba directamente y se saltaba `set_backend()`.
+	var denied_backend := FakeBackend.new(false)
+	service.call(&"set_backend", denied_backend)
+	_check(denied_backend.permission_requests == 1,
+			"al conectar Android sin permiso se solicita POST_NOTIFICATIONS")
+
 	# Con un backend de mentira que sí concede permiso, la política sí produce cola.
 	var backend := FakeBackend.new()
 	service.call(&"set_backend", backend)
-	service.set("_last_reminder_unix", 0)
 	scheduled = service.call(&"on_player_left") as Array
 	_check(scheduled.size() == delays.size(),
 			"con permiso se programan las %d" % scheduled.size())
@@ -387,26 +393,28 @@ func _test_reminders() -> void:
 	_check((service.call(&"get_pending") as Array).is_empty(),
 			"y la cola queda vacía")
 
-	# Y no se insiste: dos salidas seguidas no producen dos tandas.
-	service.set("_last_reminder_unix", int(Time.get_unix_time_from_system()))
+	# SALIR OTRA VEZ REPROGRAMA. Antes, volver cancelaba la cola pero un bloqueo de
+	# 24 horas impedía crear otra: el jugador se quedaba sin ningún aviso.
 	var again: Array = service.call(&"on_player_left") as Array
-	_check(again.is_empty(),
-			"salir dos veces seguidas no vuelve a programar")
+	_check(again.size() == delays.size(),
+			"si vuelve y sale otra vez se reprograman los %d avisos" % delays.size())
+	var calls_after_reschedule: int = backend.scheduled.size()
+	var duplicate: Array = service.call(&"on_player_left") as Array
+	_check(duplicate.size() == delays.size()
+			and backend.scheduled.size() == calls_after_reschedule,
+			"PAUSED y CLOSE de la misma salida no duplican ni desplazan la cola")
 
 	# El interruptor apaga de verdad y retira lo pendiente.
-	service.set("_last_reminder_unix", 0)
 	service.call(&"set_enabled", false)
 	var off: Array = service.call(&"on_player_left") as Array
 	_check(off.is_empty(), "con el interruptor apagado no se programa nada")
 
 	# MODO DE PRUEBA: los mismos tres avisos en minutos, para poder comprobarlos sin
-	# esperar dos días. Y sin la espera mínima entre tandas, o la segunda prueba del
-	# día no programaría nada y parecería roto.
+	# esperar dos días.
 	var test_before: bool = DevTools.reminder_test_mode
 	service.call(&"set_backend", backend)
 	Settings.reminders_enabled = true
 	DevTools.reminder_test_mode = true
-	service.set("_last_reminder_unix", int(Time.get_unix_time_from_system()))
 	var quick: Array = service.call(&"on_player_left") as Array
 	_check(quick.size() == delays.size(),
 			"en modo de prueba se programan las %d aunque se acabe de avisar"
@@ -418,6 +426,7 @@ func _test_reminders() -> void:
 			"y el último llega en %d s en vez de en dos semanas" % longest)
 	DevTools.reminder_test_mode = test_before
 
+	service.call(&"on_player_returned")
 	service.call(&"set_backend", null)
 	Settings.reminders_enabled = enabled_before
 	Settings.save_settings()
@@ -428,12 +437,17 @@ func _test_reminders() -> void:
 class FakeBackend extends RefCounted:
 	var scheduled: Array = []
 	var cancelled: int = 0
+	var permission_granted: bool = true
+	var permission_requests: int = 0
+
+	func _init(granted: bool = true) -> void:
+		permission_granted = granted
 
 	func has_permission() -> bool:
-		return true
+		return permission_granted
 
 	func request_permission() -> void:
-		pass
+		permission_requests += 1
 
 	func schedule(id: int, title: String, body: String, delay_seconds: int) -> void:
 		scheduled.append({"id": id, "title": title, "body": body,

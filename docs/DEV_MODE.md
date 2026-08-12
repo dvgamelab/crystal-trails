@@ -83,8 +83,9 @@ ventana de la cadena.
 - Contador de FPS en pantalla, con tiempo de proceso.
 - Formas de colisión visibles.
 - Sincronía vertical.
-- **Límite de FPS** (30 / 45 / 60 / 90 / 120): la forma de comprobar cómo se siente
-  el juego en un móvil de gama baja sin tener uno delante.
+- **Límite de FPS** (ajuste del jugador / 30 / 45 / 60 / 90 / 120): la forma de
+  comprobar cómo se siente el juego en un móvil de gama baja sin alterar la
+  preferencia normal.
 - Escala de tiempo (0,2× – 2,0×): útil para ver una cadena de colapso a cámara lenta.
 
 ### Reglas de juego

@@ -84,7 +84,8 @@ var reminder_test_mode: bool = false
 var particles_enabled: bool = true
 var show_fps: bool = false
 var show_hitboxes: bool = false
-## 0 = sin límite. Bajarlo a 30 sirve para ver cómo se siente el juego en gama baja.
+## 0 = sin override: se usa el límite elegido en Opciones. Subirlo a 30/45/etc. sirve
+## para fijar un perfil de medición sin cambiar las preferencias del jugador.
 var fps_limit: int = 0
 var time_scale: float = 1.0
 var vsync_enabled: bool = true
@@ -171,7 +172,10 @@ func lock() -> void:
 ## Vuelca los valores a donde tienen efecto. Se llama al arrancar y cada vez que se
 ## toca algo en la pantalla de desarrollador.
 func apply_all() -> void:
-	Engine.max_fps = maxi(fps_limit, 0)
+	# Cero significa «sin override de desarrollo», no «borra la preferencia del
+	# jugador». DevTools arranca después de Settings: asignar cero directamente aquí
+	# anulaba los 30 FPS del perfil móvil justo después de aplicarlos.
+	VideoSettings.apply_fps_limit()
 	Engine.time_scale = clampf(time_scale, 0.1, 3.0)
 	DisplayServer.window_set_vsync_mode(
 			DisplayServer.VSYNC_ENABLED if vsync_enabled else DisplayServer.VSYNC_DISABLED)

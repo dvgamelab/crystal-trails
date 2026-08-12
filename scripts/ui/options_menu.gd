@@ -310,7 +310,7 @@ func _on_reset_video() -> void:
 	Settings.screen_mode = VideoSettings.ScreenMode.WINDOWED
 	Settings.resolution_index = 2
 	Settings.vsync_enabled = true
-	Settings.fps_limit = 0
+	Settings.fps_limit = VideoSettings.default_fps_limit()
 	Settings.ui_scale = 1.0
 	Settings.particle_intensity = 1.0
 	Settings.lighting_intensity = 1.0

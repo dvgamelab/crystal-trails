@@ -39,17 +39,24 @@ enum ScreenMode { WINDOWED, FULLSCREEN, BORDERLESS }
 ## etiqueta decorativa.
 enum Quality { LOW, MEDIUM, HIGH, ULTRA }
 
+## Perfil de arranque conservador para Android/iOS. Treinta fotogramas reducen el
+## consumo, la temperatura y el fill-rate sin tocar la física, que sigue a 60 Hz.
+## En escritorio se conserva el comportamiento sin límite porque no es el objetivo
+## de compatibilidad de esta exportación.
+const MOBILE_DEFAULT_FPS_LIMIT: int = 30
+const DESKTOP_DEFAULT_FPS_LIMIT: int = 0
+
 ## Qué hace cada preset. `particles` y `lighting` son multiplicadores; `shadows` y
 ## `parallax_layers` son interruptores y contadores.
 const QUALITY_PRESETS: Array[Dictionary] = [
 	{"particles": 0.35, "lighting": 0.0, "shadows": false, "parallax_layers": 3,
-			"ambient_fx": false, "max_fps_hint": 60},
+			"ambient_fx": false},
 	{"particles": 0.70, "lighting": 0.5, "shadows": false, "parallax_layers": 5,
-			"ambient_fx": true, "max_fps_hint": 60},
+			"ambient_fx": true},
 	{"particles": 1.00, "lighting": 1.0, "shadows": true, "parallax_layers": 8,
-			"ambient_fx": true, "max_fps_hint": 0},
+			"ambient_fx": true},
 	{"particles": 1.40, "lighting": 1.0, "shadows": true, "parallax_layers": 8,
-			"ambient_fx": true, "max_fps_hint": 0},
+			"ambient_fx": true},
 ]
 
 # ---------------------------------------------------------------------------
@@ -161,12 +168,22 @@ static func parallax_layers() -> int:
 static func ambient_fx_enabled() -> bool:
 	return bool(preset()["ambient_fx"]) and Settings.parallax_enabled
 
-## Detección de dispositivo modesto, para elegir un preset inicial razonable en lugar de
-## abrir el juego en ULTRA en un móvil de 2019 y que la primera impresión sea a 20 FPS.
+## Detección de dispositivo modesto, para elegir un perfil inicial razonable en lugar de
+## abrir el juego con más carga de la necesaria en un móvil antiguo.
 ##
 ## No hay forma fiable de medir la potencia de una GPU desde Godot, así que se usa lo
 ## único que se sabe con certeza: si es móvil o web, se empieza en MEDIUM.
 static func default_quality() -> int:
-	if OS.has_feature("mobile") or OS.has_feature("web"):
-		return Quality.MEDIUM
-	return Quality.HIGH
+	return default_quality_for_platform(
+			OS.has_feature("mobile") or OS.has_feature("web"))
+
+## Separar la política de la detección permite comprobar los dos caminos en una sonda
+## de escritorio: el runner de CI no puede fingir que es un binario Android.
+static func default_quality_for_platform(is_mobile_or_web: bool) -> int:
+	return Quality.MEDIUM if is_mobile_or_web else Quality.HIGH
+
+static func default_fps_limit() -> int:
+	return default_fps_limit_for_platform(OS.has_feature("mobile"))
+
+static func default_fps_limit_for_platform(is_mobile: bool) -> int:
+	return MOBILE_DEFAULT_FPS_LIMIT if is_mobile else DESKTOP_DEFAULT_FPS_LIMIT

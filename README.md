@@ -42,14 +42,18 @@ cuando lo deja caer.
 - **Motor:** Godot 4.7 stable · GDScript tipado
 - **Resolución interna:** 640×360, tiles 32×32, escalado entero, nearest
 - **Orientación:** horizontal (landscape)
+- **Perfil móvil inicial:** 30 FPS, calidad Media y VSync activa; el preset deja
+  70 % efectivo de partículas, 50 % de iluminación, sombras desactivadas y cinco
+  capas de fondo. Cada ajuste puede
+  cambiarse y las preferencias ya guardadas se respetan.
 - **Package id:** `com.crystaltrails.game`
 - **Protagonistas:** Timy o Nia, con las mismas físicas. Quien no se elige queda
   atrapado en la Cáscara Antigua y hay siete fragmentos del Prisma por recuperar.
-- **Estado:** v41 — juego completo de menú a menú, puerta neutral de edad,
-  privacidad integrada y preparación local de Google Play. La suite final pasa
-  **1.585 comprobaciones / 0 fallos**. El AAB corregido está firmado, auditado y
-  validado con `bundletool 1.18.0`. **Producción no está aprobada**: faltan las
-  puertas externas y la prueba física.
+- **Estado:** v42 — juego completo de menú a menú, puerta neutral de edad,
+  privacidad integrada y preparación local de Google Play. El código actual pasa
+  **1.601 comprobaciones / 0 fallos**. La APK y el AAB v42 están firmados,
+  auditados y el bundle está validado con `bundletool 1.18.0`. **Producción no está
+  aprobada**: faltan la subida a Play Console y la prueba física.
 
 > No hay nada publicado en ninguna tienda, y no se publicará hasta orden expresa.
 
@@ -76,9 +80,11 @@ metadatos ES/EN, respuestas de consola y un paquete web local con la política y
 `dvgamelab`; `tools/export_play_release.ps1` usa el preset AAB `Android Play` sin
 copiar credenciales al proyecto.
 
-El AAB v41 definitivo incluye ambas políticas y excluye herramientas, pruebas,
+El AAB v42 definitivo incluye ambas políticas y excluye herramientas, pruebas,
 documentación y el propio paquete de publicación. La verificación local oficial
-de `bundletool` termina con `BUILD SUCCESSFUL`. Todavía hay que subirlo y
+de `bundletool` termina con `BUILD SUCCESSFUL`. Los recordatorios locales solicitan
+el permiso de Android 13+, sobreviven a Doze y al reinicio del móvil, y usan un icono
+de notificación propio. Todavía hay que subirlo y
 validarlo en Play Console, alojar la web en HTTPS con `app-ads.txt` en la raíz,
 completar Play y AdMob, activar Play App Signing y probar en un dispositivo real.
 Si Play Console lo exige para esta cuenta, también habrá que completar una prueba
@@ -99,11 +105,11 @@ El lanzador pone un **timeout externo** a cada sonda. No es un lujo: un error de
 parseo deja a Godot headless vivo y completamente inactivo para siempre, y matarlo
 desde fuera es la única defensa.
 
-APK para el móvil:
+APK release para el móvil y AAB para Play Console:
 
 ```powershell
-& $godot --headless --path . --export-debug "Android" "builds/crystaltrails-v41.apk"
-adb install -r builds\crystaltrails-v41.apk
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\export_play_release.ps1
+adb install -r builds\crystaltrails-v42.apk
 ```
 
 Detalle completo en [docs/RELEASE.md](docs/RELEASE.md).

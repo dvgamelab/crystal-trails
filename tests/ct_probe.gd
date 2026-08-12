@@ -1069,8 +1069,62 @@ func _test_video_settings() -> void:
 	_check("todas las resoluciones son 16:9%s" % ("" if bad_aspect.is_empty()
 			else " (mal: %s)" % ", ".join(bad_aspect)), bad_aspect.is_empty())
 
+	# Guardar tanto el estado en memoria como el archivo exacto. Esta sonda prueba la
+	# persistencia, pero no tiene derecho a cambiarle los ajustes reales a quien la lanza.
+	var settings_file_existed: bool = FileAccess.file_exists(Settings.CONFIG_PATH)
+	var settings_file_bytes: PackedByteArray = PackedByteArray()
+	if settings_file_existed:
+		settings_file_bytes = FileAccess.get_file_as_bytes(Settings.CONFIG_PATH)
+	var saved_video: Dictionary = {
+		"resolution_index": Settings.resolution_index,
+		"screen_mode": Settings.screen_mode,
+		"vsync": Settings.vsync_enabled,
+		"quality": Settings.quality,
+		"ui_scale": Settings.ui_scale,
+		"fps_limit": Settings.fps_limit,
+		"particles": Settings.particle_intensity,
+		"lighting": Settings.lighting_intensity,
+		"shadows": Settings.shadows_enabled,
+		"parallax": Settings.parallax_enabled,
+		"crt": Settings.crt_enabled,
+		"scanlines": Settings.scanlines_enabled,
+	}
+	var saved_dev_fps: int = DevTools.fps_limit
+	var saved_engine_fps: int = Engine.max_fps
+	var saved_window_mode: Window.Mode = window.mode
+	var saved_window_size: Vector2i = window.size
+	var saved_window_position: Vector2i = window.position
+	var saved_content_scale_factor: float = window.content_scale_factor
+	var saved_vsync_mode: DisplayServer.VSyncMode = DisplayServer.window_get_vsync_mode()
+
+	# --- Perfil inicial ---
+	# La CI corre en escritorio, así que la detección se separa de la política para
+	# verificar expresamente el camino que ejecutará el binario de Android.
+	_check("el perfil móvil arranca en calidad MEDIA",
+			VideoSettings.default_quality_for_platform(true) == VideoSettings.Quality.MEDIUM)
+	_check("y limita el render a 30 FPS",
+			VideoSettings.default_fps_limit_for_platform(true) == 30)
+	_check("el escritorio conserva calidad ALTA y FPS sin límite",
+			VideoSettings.default_quality_for_platform(false) == VideoSettings.Quality.HIGH
+			and VideoSettings.default_fps_limit_for_platform(false) == 0)
+
+	# Instanciar Settings sin meterlo en el árbol reproduce una instalación limpia:
+	# ejecuta los inicializadores, pero todavía no puede leer settings.cfg.
+	var settings_script: GDScript = load("res://scripts/core/settings.gd") as GDScript
+	var fresh_settings: Node = settings_script.new() as Node
+	_check("una instalación limpia recibe la calidad de su plataforma",
+			int(fresh_settings.get("quality")) == VideoSettings.default_quality())
+	_check("y también su límite de FPS, antes de cargar ningún archivo",
+			int(fresh_settings.get("fps_limit")) == VideoSettings.default_fps_limit())
+	_check("el filtro CRT viene DESACTIVADO por defecto",
+			not bool(fresh_settings.get("crt_enabled")))
+	_check("y las líneas de barrido también",
+			not bool(fresh_settings.get("scanlines_enabled")))
+	fresh_settings.free()
+
 	# --- Los presets de calidad tienen que MOVER algo, no ser etiquetas ---
 	var low: Dictionary = VideoSettings.QUALITY_PRESETS[VideoSettings.Quality.LOW]
+	var medium: Dictionary = VideoSettings.QUALITY_PRESETS[VideoSettings.Quality.MEDIUM]
 	var ultra: Dictionary = VideoSettings.QUALITY_PRESETS[VideoSettings.Quality.ULTRA]
 	_check("el preset bajo pide menos partículas que el ultra",
 			float(low["particles"]) < float(ultra["particles"]))
@@ -1080,10 +1134,28 @@ func _test_video_settings() -> void:
 			not bool(low["shadows"]) and bool(ultra["shadows"]))
 	_check("el preset bajo dibuja menos capas de fondo",
 			int(low["parallax_layers"]) < int(ultra["parallax_layers"]))
+	_check("el preset medio conserva ambiente con carga moderada",
+			is_equal_approx(float(medium["particles"]), 0.70)
+			and is_equal_approx(float(medium["lighting"]), 0.5)
+			and not bool(medium["shadows"])
+			and int(medium["parallax_layers"]) == 5
+			and bool(medium["ambient_fx"]))
 
 	# --- Los ajustes finos multiplican al preset, no lo sustituyen ---
-	var saved_quality: int = Settings.quality
-	var saved_particles: float = Settings.particle_intensity
+	Settings.quality = VideoSettings.Quality.MEDIUM
+	Settings.particle_intensity = 1.0
+	Settings.lighting_intensity = 1.0
+	Settings.shadows_enabled = true
+	Settings.parallax_enabled = true
+	_check("calidad media deja un 70% efectivo de partículas",
+			is_equal_approx(VideoSettings.particle_scale(), 0.70))
+	_check("y un 50% efectivo de iluminación",
+			is_equal_approx(VideoSettings.lighting_scale(), 0.5))
+	_check("sin sombras pero con cinco capas y ambiente",
+			not VideoSettings.shadows_enabled()
+			and VideoSettings.parallax_layers() == 5
+			and VideoSettings.ambient_fx_enabled())
+
 	Settings.quality = VideoSettings.Quality.HIGH
 	Settings.particle_intensity = 1.0
 	var base: float = VideoSettings.particle_scale()
@@ -1100,8 +1172,16 @@ func _test_video_settings() -> void:
 	Settings.parallax_enabled = true
 	_check("y encenderla devuelve varias capas", VideoSettings.parallax_layers() > 1)
 
-	Settings.quality = saved_quality
-	Settings.particle_intensity = saved_particles
+	# --- Aplicación del límite y precedencia del modo desarrollador ---
+	Settings.fps_limit = 30
+	DevTools.fps_limit = 0
+	VideoSettings.apply_fps_limit()
+	_check("sin override de desarrollo se aplican los 30 FPS del jugador",
+			Engine.max_fps == 30)
+	DevTools.fps_limit = 45
+	VideoSettings.apply_fps_limit()
+	_check("un override de desarrollo explícito sigue teniendo prioridad",
+			Engine.max_fps == 45)
 
 	# --- Persistencia ---
 	Settings.ui_scale = 1.5
@@ -1113,13 +1193,6 @@ func _test_video_settings() -> void:
 	_check("la escala de interfaz sobrevive a guardar y cargar",
 			is_equal_approx(Settings.ui_scale, 1.5))
 	_check("y el límite de FPS también", Settings.fps_limit == 45)
-	Settings.ui_scale = 1.0
-	Settings.fps_limit = 0
-	Settings.save_settings()
-
-	# --- Lo retro va apagado por defecto, como pide el prompt ---
-	_check("el filtro CRT viene DESACTIVADO por defecto", not Settings.crt_enabled)
-	_check("y las líneas de barrido también", not Settings.scanlines_enabled)
 
 	# --- La página de gráficos existe y construye filas ---
 	var scene: PackedScene = load("res://scenes/ui/title_screen.tscn") as PackedScene
@@ -1133,8 +1206,48 @@ func _test_video_settings() -> void:
 				_count_buttons(options) >= 8)
 		_check("y tiene su propio botón de restaurar en el pie",
 				_find_button_with_text(options, tr(&"OPT_RESET_VIDEO")) != null)
+		Settings.quality = VideoSettings.Quality.LOW
+		Settings.fps_limit = 120
+		options._on_reset_video()
+		_check("restaurar gráficos recupera la calidad de la plataforma",
+				Settings.quality == VideoSettings.default_quality())
+		_check("y su límite de FPS predeterminado",
+				Settings.fps_limit == VideoSettings.default_fps_limit())
 		options.close()
 	title_root.queue_free()
+
+	# Restaurar exactamente el archivo y los valores que había antes de la sonda.
+	if settings_file_existed:
+		var restore_file: FileAccess = FileAccess.open(Settings.CONFIG_PATH, FileAccess.WRITE)
+		_check("la sonda puede restaurar el archivo de ajustes original", restore_file != null)
+		if restore_file != null:
+			restore_file.store_buffer(settings_file_bytes)
+			restore_file.close()
+	elif FileAccess.file_exists(Settings.CONFIG_PATH):
+		var remove_error: Error = DirAccess.remove_absolute(
+				ProjectSettings.globalize_path(Settings.CONFIG_PATH))
+		_check("la sonda elimina el archivo temporal de una instalación limpia",
+				remove_error == OK)
+
+	Settings.resolution_index = int(saved_video["resolution_index"])
+	Settings.screen_mode = int(saved_video["screen_mode"])
+	Settings.vsync_enabled = bool(saved_video["vsync"])
+	Settings.quality = int(saved_video["quality"])
+	Settings.ui_scale = float(saved_video["ui_scale"])
+	Settings.fps_limit = int(saved_video["fps_limit"])
+	Settings.particle_intensity = float(saved_video["particles"])
+	Settings.lighting_intensity = float(saved_video["lighting"])
+	Settings.shadows_enabled = bool(saved_video["shadows"])
+	Settings.parallax_enabled = bool(saved_video["parallax"])
+	Settings.crt_enabled = bool(saved_video["crt"])
+	Settings.scanlines_enabled = bool(saved_video["scanlines"])
+	DevTools.fps_limit = saved_dev_fps
+	window.mode = saved_window_mode
+	window.size = saved_window_size
+	window.position = saved_window_position
+	window.content_scale_factor = saved_content_scale_factor
+	DisplayServer.window_set_vsync_mode(saved_vsync_mode)
+	Engine.max_fps = saved_engine_fps
 	_section_done("video")
 
 # ---------------------------------------------------------------------------
@@ -2022,7 +2135,7 @@ func _test_dev_rules() -> void:
 		&"DEV_PARTICLES", &"DEV_SHOW_FPS", &"DEV_SHOW_HITBOXES", &"DEV_FPS_LIMIT",
 		&"DEV_TIME_SCALE", &"DEV_REQUIRE_CRYSTALS", &"DEV_LIVES", &"DEV_INVINCIBLE",
 		&"DEV_INFINITE_TRAILS", &"DEV_ENEMY_SPEED", &"DEV_TIDE_SPEED",
-		&"DEV_UNLOCK_ALL", &"DEV_DONE", &"DEV_UNLIMITED",
+		&"DEV_UNLOCK_ALL", &"DEV_DONE", &"DEV_USE_PLAYER_FPS",
 		&"DEV_RESET_PROGRESS", &"DEV_RESET_CONFIRM", &"DEV_RESET_CONFIRM_DETAIL",
 		&"DEV_RESET_CONFIRM_ACCEPT", &"DEV_RESET_DONE",
 	]

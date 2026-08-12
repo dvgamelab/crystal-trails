@@ -7,6 +7,7 @@ import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Build;
 
 /**
@@ -27,31 +28,59 @@ public class ReminderReceiver extends BroadcastReceiver {
     public static final String EXTRA_TITLE = "com.crystaltrails.reminders.TITLE";
     public static final String EXTRA_BODY = "com.crystaltrails.reminders.BODY";
 
-    private static final String CHANNEL_ID = "crystaltrails_reminders";
+    static final String CHANNEL_ID = "crystaltrails_reminders";
 
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        if (context == null || intent == null) {
+    static void ensureChannel(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             return;
         }
-
         NotificationManager manager =
                 (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager == null) {
             return;
         }
+        NotificationChannel channel = new NotificationChannel(
+                CHANNEL_ID,
+                "Crystal Trails",
+                NotificationManager.IMPORTANCE_DEFAULT);
+        channel.setDescription("Recordatorios para retomar la aventura");
+        channel.setShowBadge(false);
+        manager.createNotificationChannel(channel);
+    }
 
-        // El canal es obligatorio desde Android 8. IMPORTANCE_DEFAULT y no HIGH: un
-        // recordatorio para volver a un juego no merece sonido ni ventana emergente.
-        // Se queda en la barra, que es lo que se pidio y lo que no molesta.
+    static boolean canNotify(Context context) {
+        ensureChannel(context);
+        if (!areAppNotificationsEnabled(context)) {
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= 33
+                && context.checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                        != PackageManager.PERMISSION_GRANTED) {
+            return false;
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(
-                    CHANNEL_ID,
-                    "Crystal Trails",
-                    NotificationManager.IMPORTANCE_DEFAULT);
-            channel.setDescription("Recordatorios para retomar la aventura");
-            channel.setShowBadge(false);
-            manager.createNotificationChannel(channel);
+            NotificationManager manager = (NotificationManager) context
+                    .getSystemService(Context.NOTIFICATION_SERVICE);
+            if (manager == null) {
+                return false;
+            }
+            NotificationChannel channel = manager.getNotificationChannel(CHANNEL_ID);
+            return channel != null
+                    && channel.getImportance() != NotificationManager.IMPORTANCE_NONE;
+        }
+        return true;
+    }
+
+    static boolean areAppNotificationsEnabled(Context context) {
+        NotificationManager manager =
+                (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        return manager != null && manager.areNotificationsEnabled();
+    }
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (context == null || intent == null) {
+            return;
         }
 
         String title = intent.getStringExtra(EXTRA_TITLE);
@@ -61,6 +90,14 @@ public class ReminderReceiver extends BroadcastReceiver {
             title = "Crystal Trails";
         }
         if (body == null) {
+            return;
+        }
+        ReminderScheduler.markDelivered(context, id);
+
+        ensureChannel(context);
+        NotificationManager manager =
+                (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null || !canNotify(context)) {
             return;
         }
 
@@ -88,7 +125,11 @@ public class ReminderReceiver extends BroadcastReceiver {
         }
         builder.setContentTitle(title)
                 .setContentText(body)
-                .setSmallIcon(context.getApplicationInfo().icon)
+                // Un icono adaptativo de launcher no es un icono pequeno valido en
+                // todas las versiones. El vector monocromo vive dentro del AAR.
+                .setSmallIcon(R.drawable.ic_stat_crystal_trails)
+                .setStyle(new Notification.BigTextStyle().bigText(body))
+                .setCategory(Notification.CATEGORY_REMINDER)
                 .setAutoCancel(true);
         if (open != null) {
             builder.setContentIntent(open);

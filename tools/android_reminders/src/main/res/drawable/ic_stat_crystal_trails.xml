@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono pequeño monocromo: Android aplica el color y la máscara de la barra. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2L20,8L17,19L12,22L7,19L4,8L9,4ZM6.8,8.7L9,17.2L11,9ZM13,9L15,17.2L17.2,8.7ZM9.3,7L12,8.5L14.7,7L12,4.3Z" />
+</vector>

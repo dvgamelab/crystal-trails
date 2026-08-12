@@ -323,7 +323,7 @@ func _build_video() -> void:
 	# Limitar los FPS es la forma de comprobar cómo se siente el juego en un móvil
 	# de gama baja sin tener uno delante.
 	add_stepper(&"DEV_FPS_LIMIT",
-		func() -> String: return tr(&"DEV_UNLIMITED") if DevTools.fps_limit <= 0 \
+		func() -> String: return tr(&"DEV_USE_PLAYER_FPS") if DevTools.fps_limit <= 0 \
 				else "%d" % DevTools.fps_limit,
 		func(delta: float) -> void:
 			var steps: Array[int] = [0, 30, 45, 60, 90, 120]

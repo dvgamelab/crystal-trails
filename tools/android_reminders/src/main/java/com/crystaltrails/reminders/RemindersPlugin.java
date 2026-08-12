@@ -1,12 +1,12 @@
 package com.crystaltrails.reminders;
 
 import android.app.Activity;
-import android.app.AlarmManager;
-import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
+import android.provider.Settings;
 
 import org.godotengine.godot.Godot;
 import org.godotengine.godot.plugin.GodotPlugin;
@@ -30,8 +30,11 @@ import org.godotengine.godot.plugin.UsedByGodot;
  */
 public class RemindersPlugin extends GodotPlugin {
 
-    /** Los mismos que `ReminderService.DELAYS_HOURS`: tres avisos, tres ranuras. */
-    private static final int MAX_IDS = 8;
+    private static final String PERMISSION_PREFS = "crystal_trails_reminder_permission";
+    private static final String KEY_REQUESTED = "runtime_permission_requested";
+    private static final String KEY_DENIAL_OBSERVED = "runtime_permission_denied";
+    private static final String KEY_GRANTED_OBSERVED = "runtime_permission_granted";
+    private static final int PERMISSION_REQUEST_CODE = 8801;
 
     public RemindersPlugin(Godot godot) {
         super(godot);
@@ -47,82 +50,160 @@ public class RemindersPlugin extends GodotPlugin {
     @UsedByGodot
     public boolean has_permission() {
         Context context = getActivity();
-        if (context == null) {
-            return false;
-        }
-        // Antes de Android 13 no hay permiso que pedir: basta con declararlo.
-        if (Build.VERSION.SDK_INT < 33) {
-            return true;
-        }
-        return context.checkSelfPermission("android.permission.POST_NOTIFICATIONS")
-                == PackageManager.PERMISSION_GRANTED;
+        return context != null && ReminderReceiver.canNotify(context);
     }
 
     @UsedByGodot
     public void request_permission() {
         Activity activity = getActivity();
-        if (activity == null || Build.VERSION.SDK_INT < 33) {
+        if (activity == null) {
             return;
         }
-        if (has_permission()) {
+        ReminderReceiver.ensureChannel(activity);
+        activity.runOnUiThread(() -> {
+            if (needsRuntimePermission(activity)) {
+                boolean requestedBefore = activity
+                        .getSharedPreferences(PERMISSION_PREFS, Context.MODE_PRIVATE)
+                        .getBoolean(KEY_REQUESTED, false);
+                boolean denialObserved = activity
+                        .getSharedPreferences(PERMISSION_PREFS, Context.MODE_PRIVATE)
+                        .getBoolean(KEY_DENIAL_OBSERVED, false);
+                boolean grantedObserved = activity
+                        .getSharedPreferences(PERMISSION_PREFS, Context.MODE_PRIVATE)
+                        .getBoolean(KEY_GRANTED_OBSERVED, false);
+                boolean canAskAgain = activity.shouldShowRequestPermissionRationale(
+                        "android.permission.POST_NOTIFICATIONS");
+                if (!requestedBefore || canAskAgain
+                        || (!denialObserved && !grantedObserved)) {
+                    markPermissionRequested(activity);
+                    activity.requestPermissions(
+                            new String[] {"android.permission.POST_NOTIFICATIONS"},
+                            PERMISSION_REQUEST_CODE);
+                } else {
+                    openAppNotificationSettings(activity);
+                }
+            } else if (!ReminderReceiver.canNotify(activity)) {
+                if (!ReminderReceiver.areAppNotificationsEnabled(activity)) {
+                    openAppNotificationSettings(activity);
+                } else {
+                    openNotificationSettings(activity);
+                }
+            }
+        });
+    }
+
+    /**
+     * Petición automática de primer arranque. Se intenta una sola vez para no acosar
+     * a quien responda que no; el interruptor del menú llama a request_permission() y
+     * permite volver a intentarlo de forma explícita.
+     */
+    @UsedByGodot
+    public void request_permission_once() {
+        Activity activity = getActivity();
+        if (activity == null) {
             return;
         }
-        activity.requestPermissions(
-                new String[] {"android.permission.POST_NOTIFICATIONS"}, 8801);
+        ReminderReceiver.ensureChannel(activity);
+        if (!needsRuntimePermission(activity)
+                || activity.getSharedPreferences(PERMISSION_PREFS, Context.MODE_PRIVATE)
+                        .getBoolean(KEY_REQUESTED, false)) {
+            return;
+        }
+        activity.runOnUiThread(() -> {
+            markPermissionRequested(activity);
+            activity.requestPermissions(
+                    new String[] {"android.permission.POST_NOTIFICATIONS"},
+                    PERMISSION_REQUEST_CODE);
+        });
+    }
+
+    @Override
+    public void onMainRequestPermissionsResult(
+            int requestCode, String[] permissions, int[] grantResults) {
+        super.onMainRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != PERMISSION_REQUEST_CODE) {
+            return;
+        }
+        Activity activity = getActivity();
+        if (activity == null) {
+            return;
+        }
+        // Un array vacío significa que el diálogo se canceló/interrumpió (por ejemplo,
+        // al deslizarlo). No convertir esa ausencia de decisión en una denegación.
+        if (grantResults.length == 0) {
+            return;
+        }
+        boolean granted = grantResults[0] == PackageManager.PERMISSION_GRANTED;
+        activity.getSharedPreferences(PERMISSION_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean(KEY_DENIAL_OBSERVED, !granted)
+                .putBoolean(KEY_GRANTED_OBSERVED, granted)
+                .apply();
     }
 
     @UsedByGodot
     public void schedule(int id, String title, String body, int delaySeconds) {
         Context context = getActivity();
-        if (context == null || delaySeconds <= 0) {
-            return;
+        if (context != null) {
+            ReminderScheduler.schedule(context, id, title, body, delaySeconds);
         }
-        AlarmManager alarms =
-                (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        if (alarms == null) {
-            return;
-        }
-        long at = System.currentTimeMillis() + (long) delaySeconds * 1000L;
-        // `set` y NO `setExactAndAllowWhileIdle`: una alarma exacta necesita un permiso
-        // aparte, despierta el dispositivo y esta pensada para alarmas y calendarios.
-        // Un recordatorio de un juego que llegue con veinte minutos de retraso porque
-        // el telefono estaba durmiendo es exactamente igual de util, y no gasta bateria
-        // ajena para conseguirlo.
-        alarms.set(AlarmManager.RTC, at, buildIntent(context, id, title, body));
     }
 
     @UsedByGodot
     public void cancel_all() {
         Context context = getActivity();
-        if (context == null) {
-            return;
-        }
-        AlarmManager alarms =
-                (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        if (alarms == null) {
-            return;
-        }
-        // Se recorren TODAS las ranuras posibles, no solo las que creemos haber usado:
-        // si una version anterior del juego dejo alarmas puestas, esta tiene que poder
-        // retirarlas igualmente.
-        for (int id = 1; id <= MAX_IDS; id++) {
-            alarms.cancel(buildIntent(context, id, null, null));
+        if (context != null) {
+            ReminderScheduler.cancelAll(context);
         }
     }
 
-    private PendingIntent buildIntent(Context context, int id, String title, String body) {
-        Intent intent = new Intent(context, ReminderReceiver.class);
-        intent.putExtra(ReminderReceiver.EXTRA_ID, id);
-        if (title != null) {
-            intent.putExtra(ReminderReceiver.EXTRA_TITLE, title);
+    private static boolean needsRuntimePermission(Context context) {
+        return Build.VERSION.SDK_INT >= 33
+                && context.checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                        != PackageManager.PERMISSION_GRANTED;
+    }
+
+    private static void markPermissionRequested(Context context) {
+        context.getSharedPreferences(PERMISSION_PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean(KEY_REQUESTED, true)
+                .apply();
+    }
+
+    private static void openNotificationSettings(Activity activity) {
+        Intent intent;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            intent = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, activity.getPackageName())
+                    .putExtra(Settings.EXTRA_CHANNEL_ID, ReminderReceiver.CHANNEL_ID);
+        } else {
+            intent = applicationDetailsIntent(activity);
         }
-        if (body != null) {
-            intent.putExtra(ReminderReceiver.EXTRA_BODY, body);
+        try {
+            activity.startActivity(intent);
+        } catch (RuntimeException ignored) {
+            try {
+                activity.startActivity(applicationDetailsIntent(activity));
+            } catch (RuntimeException ignoredAgain) {
+                // Algunos fabricantes eliminan incluso esta pantalla genérica.
+            }
         }
-        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            flags |= PendingIntent.FLAG_IMMUTABLE;
+    }
+
+    private static void openAppNotificationSettings(Activity activity) {
+        Intent intent = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, activity.getPackageName())
+                : applicationDetailsIntent(activity);
+        try {
+            activity.startActivity(intent);
+        } catch (RuntimeException ignored) {
+            openNotificationSettings(activity);
         }
-        return PendingIntent.getBroadcast(context, id, intent, flags);
+    }
+
+    private static Intent applicationDetailsIntent(Context context) {
+        return new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                .setData(Uri.parse("package:" + context.getPackageName()));
     }
 }

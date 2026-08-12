@@ -13,7 +13,7 @@ general/ios/enabled=false
 
 config/name="Crystal Trails"
 config/description="Plataformas arcade: dibuja senderos de energia para escalar y aplastar."
-config/version="41"
+config/version="42"
 run/main_scene="res://scenes/ui/audience_gate.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.05, 0.043, 0.078, 1)

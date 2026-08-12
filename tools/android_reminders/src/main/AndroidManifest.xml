@@ -9,6 +9,9 @@
         Es el UNICO permiso que pide la aplicacion, y solo existe para esto.
     -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- AlarmManager borra las alarmas al apagar; este permiso permite restaurar las
+         tres que el jugador dejó activas cuando finaliza el siguiente arranque. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application>
         <!--
@@ -29,5 +32,16 @@
             android:name="com.crystaltrails.reminders.ReminderReceiver"
             android:enabled="true"
             android:exported="false" />
+
+        <!-- BOOT_COMPLETED es un broadcast protegido: solo puede emitirlo Android. -->
+        <receiver
+            android:name="com.crystaltrails.reminders.ReminderBootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

@@ -19,6 +19,8 @@ const CONFIG_PATH: String = "user://settings.cfg"
 ## poner JOY_AND_TAPS como esquema por defecto en CT06, y no dio ningun error;
 ## simplemente el esquema nuevo no aparecia.
 const SCHEMA_VERSION: int = 4
+# El perfil móvil 30/MEDIUM no incrementa el esquema: es el punto de partida de una
+# instalación nueva, no una migración que deba pisar elecciones ya guardadas.
 
 
 enum ControlScheme {
@@ -75,8 +77,8 @@ var buttons_offset: Vector2 = Vector2.ZERO
 var resolution_index: int = 2                  # 1920x1080
 var screen_mode: int = 0                       # VideoSettings.ScreenMode.WINDOWED
 var vsync_enabled: bool = true
-var fps_limit: int = 0                         # 0 = sin limite
-var quality: int = 2                           # VideoSettings.Quality.HIGH
+var fps_limit: int = VideoSettings.default_fps_limit() # móvil 30; escritorio sin límite
+var quality: int = VideoSettings.default_quality()     # móvil/web MEDIUM; escritorio HIGH
 ## Escala de la interfaz, INDEPENDIENTE del escalado del mundo. Es lo que permite
 ## agrandar HUD y menus en una pantalla pequena sin tocar el tamano del pixel art.
 var ui_scale: float = 1.0                      # 0.75 .. 2.0

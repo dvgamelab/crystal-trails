@@ -34,3 +34,11 @@ tasks.register('dumpBundleConfig', JavaExec) {
     mainClass = 'com.android.tools.build.bundletool.BundleToolMain'
     args 'dump', 'config', "--bundle=${file(bundlePath).absolutePath}"
 }
+
+tasks.register('dumpManifest', JavaExec) {
+    group = 'verification'
+    description = 'Muestra el AndroidManifest fusionado del módulo base.'
+    classpath = bundletoolClasspath
+    mainClass = 'com.android.tools.build.bundletool.BundleToolMain'
+    args 'dump', 'manifest', "--bundle=${file(bundlePath).absolutePath}", '--module=base'
+}

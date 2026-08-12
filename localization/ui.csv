@@ -147,7 +147,7 @@ DEV_SHOW_FPS,Mostrar FPS,Show FPS
 DEV_SHOW_HITBOXES,Mostrar colisiones,Show collisions
 DEV_VSYNC,Sincronía vertical,Vertical sync
 DEV_FPS_LIMIT,Límite de FPS,FPS limit
-DEV_UNLIMITED,Sin límite,Unlimited
+DEV_USE_PLAYER_FPS,Usar ajuste del jugador,Use player setting
 DEV_TIME_SCALE,Escala de tiempo,Time scale
 DEV_REQUIRE_CRYSTALS,Exigir todos los cristales,Require all crystals
 DEV_REQUIRE_CRYSTALS_NOTE,"Si está activo, la salida no se abre sin los 7 cristales del nivel.","When on, the exit stays shut until all 7 crystals are collected."

@@ -20,15 +20,21 @@ Regla: nada se declara terminado sin haberlo ejecutado. Esta tabla distingue
 | Paquete local de Google Play | ✅ preparado | gráficos, ocho capturas, metadatos ES/EN, respuestas de consola, web y `app-ads.txt` bajo `release/google_play/` |
 | Clave de subida | ✅ preparada fuera del repo | `%USERPROFILE%\DVGameLab-Signing\crystal-trails-upload.jks`, alias `dvgamelab`; exportador `tools/export_play_release.ps1` |
 | Suite automática completa v41 | ✅ verificada | **1.585 comprobaciones / 0 fallos**; `ad_probe` 43/0 y `revision_probe` 96/0 |
+| Perfil móvil inicial posterior al AAB v41 | ✅ verificado en código | 30 FPS, calidad Media, VSync activo, 70 % efectivo de partículas, 50 % de iluminación, sombras fuera y cinco capas; suite actual **1.599/0** |
 | AAB release v41 | ✅ compilado y hasheado | `builds/crystaltrails-v41.aab`, 77.239.234 bytes, SHA-256 `44A0C020…83F35D21` |
 | Firma y certificado | ✅ verificados | `jarsigner -verify` válido; huella igual al alias `dvgamelab`: `D7:B0:F1:3F:…:F4:74:CE:D5` |
 | Bundle y contenido exportado | ✅ inspeccionados | 1.726 entradas, Manifest/BundleConfig, ARM64+ARMv7, ambas políticas; `tools/tests/docs/release` = 0 |
 | Manifest fusionado v41 | ✅ inspeccionado | package correcto, 41/41, min 24, target 36, no debuggable, `allowBackup=false`, App ID correcto y sin `MobileAdsInitProvider` |
 | `bundletool 1.18.0 validate` | ✅ válido | verificador reproducible en `tools/bundletool_validation`; `BUILD SUCCESSFUL` |
 | Compatibilidad de páginas de 16 KB | ✅ verificada estáticamente | `PAGE_ALIGNMENT_16K`; las dos bibliotecas ARM64 tienen 3 segmentos LOAD con alineación y congruencia mínimas de 16.384 bytes |
+| Candidata v42: gráficos y recordatorios | ✅ implementada y compilada | móvil nuevo: 30 FPS/Media; permiso Android 13+, canal propio, Doze, cancelación y restauración tras reinicio |
+| Suite automática completa v42 | ✅ verificada | **1.601 comprobaciones / 0 fallos**; `revision_probe` 98/0 |
+| APK release v42 | ✅ firmada y auditada | 77.280.031 bytes; SHA-256 `BE1186E8…6FE337F0`; firma v2, un firmante, ARM64+ARMv7 |
+| AAB release v42 | ✅ firmado y validado | 77.242.196 bytes; SHA-256 `1199183E…9945390`; `bundletool 1.18.0 validate` y `PAGE_ALIGNMENT_16K` |
+| Manifest fusionado v42 | ✅ inspeccionado | 42/42, min 24, target 36, permiso/receptores de recordatorios, sin alarmas exactas ni `MobileAdsInitProvider` |
 | **Validación al subir a Play Console** | ⏳ **PENDIENTE** | la validación local oficial no sustituye la ingestión de la consola |
 | **APK instalado y arrancando en móvil real** | ❌ **NO verificado** | no hay dispositivo conectado en `adb devices` |
-| 60 FPS en dispositivo real | ❌ NO verificado | requiere el móvil |
+| 30 FPS estables con el perfil móvil Media | ❌ NO verificado | requiere el móvil; probar también 60 FPS como opción en gama alta |
 | Arranque en frío, logcat sin errores | ❌ NO verificado | requiere el móvil |
 
 El APK debug v40 permanece como evidencia histórica. Las puertas locales v41
@@ -141,7 +147,8 @@ aplicación que gestiona Google Play.
 
 Y esto sigue necesitando el móvil, sin excepción:
 
-- [ ] **60 FPS estables** en tu móvil y en uno de gama baja, sin picos
+- [ ] **30 FPS estables** con el perfil Media en un móvil de gama baja, sin picos
+- [ ] **60 FPS estables** al seleccionarlos manualmente en un móvil de gama alta
 - [ ] Sin fugas tras **20 minutos** continuados (los 90 s de escritorio cazan una
       fuga por frame o por sendero; una fuga lenta de verdad solo se ve allí)
 - [ ] Sobrevive a: rotación, minimizar y volver, llamada entrante, batería baja,
@@ -955,10 +962,10 @@ Sin ese paso, lo único que se sabría es que la sonda no protesta.
 | Sonda de pulido, tutorial y contrarreloj (H8) | `& $godot --headless --path . "res://tests/h8_probe.tscn"` | 85 comprobaciones: pool de efectos, fundido, zonas de tutorial y reloj |
 | Sonda de maquetación multi-aspecto (H9) | `& $godot --path . "res://tests/layout_probe.tscn"` | 64 comprobaciones: marca del título, paneles y HUD a 16:9, 19,5:9, 20:9, 21:9 y 4:3. **Con ventana**: sin ventana no hay nada que redimensionar |
 | Sonda de rendimiento y guardado (H9) | `& $godot --path . "res://tests/perf_probe.tscn"` | 23 comprobaciones: carga de los 9 niveles, presupuesto de dibujado, sesión de 90 s y los tres cortes del guardado. **Con ventana, no headless**: con renderizador nulo los monitores de dibujado devuelven 0 y el presupuesto aprobaría sin medir |
-| Sonda de la tanda CT | `& $godot --headless --path . "res://tests/ct_probe.tscn"` | 284 comprobaciones: regresión general, arte, UI, modo desarrollador y versión |
+| Sonda de la tanda CT | `& $godot --headless --path . "res://tests/ct_probe.tscn"` | 349 comprobaciones: regresión general, arte, UI, modo desarrollador, vídeo y versión |
 | Sonda de publicidad, edad y privacidad | `& $godot --headless --path . "res://tests/ad_probe.tscn"` | **43 comprobaciones / 0 fallos** en v41 |
 | Sonda de revisión y paquete de publicación | `& $godot --headless --path . "res://tests/revision_probe.tscn"` | **96 comprobaciones / 0 fallos** en v41 |
-| **Todas las sondas de golpe** | `powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_probes.ps1` | **la forma recomendada.** Timeout externo por sonda: un error de parseo deja a Godot headless colgado para siempre y esto es la única defensa. Resultado v41: **1.585/0** |
+| **Todas las sondas de golpe** | `powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_probes.ps1` | **la forma recomendada.** Timeout externo por sonda: un error de parseo deja a Godot headless colgado para siempre y esto es la única defensa. Código actual: **1.599/0**; snapshot del AAB v41: **1.585/0** |
 | Capturas de la interfaz | `& $godot --path . "res://tests/ui_screenshot.tscn"` | 9 imágenes: título, niveles, opciones, récords, créditos, HUD, pausa y resultados |
 | Capturas del mundo | `& $godot --path . "res://tests/h6_screenshot.tscn"` | 6 imágenes: viento, gravedad baja, marea, oscuridad, plataformas y jefe |
 | Capturas del nivel | `& $godot --path . "res://tests/level_screenshot.tscn"` | 6 imágenes en `builds/`: inicio, muro, enemigos, escalada, HUD y resultados |
